@@ -1,0 +1,202 @@
+@import "../../app.wxss";
+
+.community-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+  padding-bottom: 40rpx;
+}
+
+/* 搜索栏 */
+.search-bar {
+  padding: 20rpx 28rpx;
+}
+
+.search-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20rpx);
+  border-radius: 40rpx;
+  padding: 16rpx 28rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.search-icon {
+  font-size: 28rpx;
+  opacity: 0.5;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 26rpx;
+  color: var(--color-text);
+}
+
+.search-input::placeholder {
+  color: var(--color-text-lighter);
+}
+
+/* 情绪标签 */
+.mood-tags {
+  display: flex;
+  gap: 16rpx;
+  padding: 0 28rpx 20rpx;
+}
+
+.mood-tag {
+  width: 64rpx;
+  height: 64rpx;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.mood-tag.active {
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);
+}
+
+.mood-emoji {
+  font-size: 32rpx;
+}
+
+/* 帖子列表 */
+.feed-list {
+  padding: 0 28rpx;
+}
+
+.feed-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20rpx);
+  border-radius: 24rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+  border: 1rpx solid rgba(255, 255, 255, 0.5);
+}
+
+.feed-header {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.feed-avatar {
+  width: 64rpx;
+  height: 64rpx;
+  flex-shrink: 0;
+}
+
+.avatar-circle {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #8d9e7e 0%, #6b7b5e 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.feed-author {
+  flex: 1;
+}
+
+.author-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--color-text);
+  display: block;
+}
+
+.author-time {
+  font-size: 20rpx;
+  color: var(--color-text-light);
+}
+
+.feed-more {
+  font-size: 36rpx;
+  color: var(--color-text-light);
+  padding: 8rpx;
+}
+
+.feed-content {
+  font-size: 28rpx;
+  line-height: 1.7;
+  color: var(--color-text);
+  margin-bottom: 16rpx;
+}
+
+.feed-tags {
+  display: flex;
+  gap: 12rpx;
+  margin-bottom: 20rpx;
+}
+
+.feed-tag {
+  font-size: 22rpx;
+  padding: 6rpx 18rpx;
+  background: rgba(74, 124, 89, 0.1);
+  color: var(--color-primary);
+  border-radius: 20rpx;
+}
+
+.feed-actions {
+  display: flex;
+  gap: 24rpx;
+  border-top: 1rpx solid rgba(0, 0, 0, 0.04);
+  padding-top: 16rpx;
+}
+
+.feed-action {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  color: var(--color-text-light);
+  transition: color 0.2s ease;
+}
+
+.feed-action.hugged {
+  color: var(--color-alert-red);
+}
+
+.action-icon {
+  font-size: 28rpx;
+}
+
+.action-text {
+  font-size: 24rpx;
+}
+
+.action-count {
+  font-weight: 600;
+}
+
+/* FAB发帖 */
+.fab-post {
+  position: fixed;
+  right: 40rpx;
+  bottom: 160rpx;
+  width: 96rpx;
+  height: 96rpx;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(74, 124, 89, 0.35);
+  z-index: 100;
+}
+
+.fab-icon {
+  font-size: 48rpx;
+  color: white;
+  font-weight: 300;
+}

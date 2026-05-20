@@ -1,0 +1,178 @@
+<view class="page-container farm-page">
+  <view class="farm-header">
+    <view class="menu-btn" bindtap="toggleMenu">
+      <view class="hamburger">
+        <view class="h-line"></view>
+        <view class="h-line"></view>
+        <view class="h-line"></view>
+      </view>
+    </view>
+    <view class="farm-title-group">
+      <text class="farm-status-label">我的农场状态:</text>
+      <text class="farm-status-value {{farmStatusClass}}">{{farmStatus}}</text>
+    </view>
+    <view class="notif-btn" bindtap="showNotifications">
+      <view class="notif-bell">🔔</view>
+      <view class="notif-badge" wx:if="{{unreadCount > 0}}">{{unreadCount}}</view>
+    </view>
+  </view>
+
+  <view class="weather-section">
+    <view class="sun-container {{sunAnimating ? 'animate-float' : ''}}">
+      <view class="sun-rays" style="opacity: {{sunlightOpacity}};">
+        <view class="sun-ray" style="transform: rotate(0deg) translateY(-36rpx);"></view>
+        <view class="sun-ray" style="transform: rotate(45deg) translateY(-36rpx);"></view>
+        <view class="sun-ray" style="transform: rotate(90deg) translateY(-36rpx);"></view>
+        <view class="sun-ray" style="transform: rotate(135deg) translateY(-36rpx);"></view>
+        <view class="sun-ray" style="transform: rotate(180deg) translateY(-36rpx);"></view>
+        <view class="sun-ray" style="transform: rotate(225deg) translateY(-36rpx);"></view>
+        <view class="sun-ray" style="transform: rotate(270deg) translateY(-36rpx);"></view>
+        <view class="sun-ray" style="transform: rotate(315deg) translateY(-36rpx);"></view>
+      </view>
+      <view class="sun-core">
+        <view class="sun-face">
+          <view class="sf-eye"></view>
+          <view class="sf-eye"></view>
+          <view class="sf-mouth"></view>
+        </view>
+      </view>
+    </view>
+    <view class="weather-label">
+      <text class="weather-mood">{{weatherMood}}</text>
+      <text class="weather-condition">({{weatherCondition}})</text>
+    </view>
+  </view>
+
+  <view class="garden-area">
+    <view class="tree-label glass-tag">心灵植被</view>
+
+    <view class="spirit-tree-wrapper {{treeAnimating ? 'animate-shake' : ''}} {{treeShrinking ? 'animate-shrink' : ''}}">
+      <view class="tree-crown-large">
+        <view class="leaf-cluster cluster-main"></view>
+        <view class="leaf-cluster cluster-top"></view>
+        <view class="leaf-cluster cluster-left"></view>
+        <view class="leaf-cluster cluster-right"></view>
+        <view class="leaf-cluster cluster-bottom-left"></view>
+        <view class="leaf-cluster cluster-bottom-right"></view>
+        <view class="leaf-cluster cluster-top-left"></view>
+        <view class="leaf-cluster cluster-top-right"></view>
+        
+        <view class="single-leaf leaf-1"></view>
+        <view class="single-leaf leaf-2"></view>
+        <view class="single-leaf leaf-3"></view>
+        <view class="single-leaf leaf-4"></view>
+        <view class="single-leaf leaf-5"></view>
+        <view class="single-leaf leaf-6"></view>
+        
+        <view wx:for="{{extraLeaves}}" wx:key="index" class="extra-leaf" style="left: {{item.left}}%; top: {{item.top}}%; animation-delay: {{item.delay}}s;">
+          <view class="leaf-shape"></view>
+        </view>
+        
+        <view class="crown-glow"></view>
+        <view class="firefly ff-1"></view>
+        <view class="firefly ff-2"></view>
+        <view class="firefly ff-3"></view>
+        <view class="firefly ff-4"></view>
+        <view class="firefly ff-5"></view>
+        <view class="firefly ff-6"></view>
+      </view>
+      <view class="tree-trunk-large">
+        <view class="trunk-texture"></view>
+        <view class="trunk-branch branch-1"></view>
+        <view class="trunk-branch branch-2"></view>
+        <view class="trunk-branch branch-3"></view>
+        <view class="tree-roots">
+          <view class="root r1"></view>
+          <view class="root r2"></view>
+          <view class="root r3"></view>
+          <view class="root r4"></view>
+          <view class="root r5"></view>
+        </view>
+      </view>
+
+      <view class="rain-container {{isRaining ? 'active' : ''}}">
+        <view wx:for="{{raindrops}}" wx:key="index" class="raindrop" style="left: {{item.left}}%; animation-delay: {{item.delay}}s; animation-duration: {{item.duration}}s;"></view>
+      </view>
+    </view>
+
+    <view class="sleeping-fox" bindtap="onFoxClick">
+      <view class="sfox-body">
+        <view class="sfox-tail">
+          <view class="tail-tip"></view>
+        </view>
+        <view class="sfox-torso"></view>
+        <view class="sfox-head {{foxAwake ? 'sfox-head-awake' : 'sfox-head-sleep'}}">
+          <view class="sfox-ear-sl"></view>
+          <view class="sfox-ear-sr"></view>
+          <view class="sfox-nose"></view>
+          <view class="sfox-eye sfx-eye-l {{foxAwake ? 'awake' : ''}}"></view>
+          <view class="sfox-eye sfx-eye-r {{foxAwake ? 'awake' : ''}}"></view>
+          <view wx:if="{{foxAwake}}" class="sfox-mouth"></view>
+          <view wx:else>
+            <view class="sleep-line sl-l">~</view>
+            <view class="sleep-line sl-r">~</view>
+          </view>
+        </view>
+        <view class="breath-ring {{breathing ? 'active' : ''}}"></view>
+      </view>
+      <view wx:if="{{!foxAwake}}" class="sleep-z z1">z</view>
+      <view wx:if="{{!foxAwake}}" class="sleep-z z2">z</view>
+      
+      <view wx:if="{{showFoxMessage}}" class="fox-speech-bubble">
+        <view class="speech-content">
+          <text class="speech-text">{{foxMessage}}</text>
+        </view>
+        <view class="speech-tail"></view>
+      </view>
+    </view>
+
+    <view class="sapling">
+      <view class="sap-stem"></view>
+      <view class="sap-leaf sl1"></view>
+      <view class="sap-leaf sl2"></view>
+    </view>
+    <view class="ground-rock"></view>
+    <view class="ground-flower"></view>
+  </view>
+
+  <view class="action-buttons">
+    <view class="action-btn btn-voice" bindtap="goToVoice">
+      <view class="btn-icon-wrap mic-wrap">
+        <view class="mic-svg">
+          <view class="mic-body"></view>
+          <view class="mic-stand"></view>
+          <view class=" mic-base"></view>
+        </view>
+      </view>
+      <view class="btn-content">
+        <text class="btn-title">语音倾诉</text>
+        <text class="btn-sub">化作甘霖</text>
+      </view>
+      <view class="btn-arrow">&gt;</view>
+      <view class="btn-rain-mark">💧</view>
+    </view>
+    <view class="action-btn btn-chat" bindtap="goToChat">
+      <view class="btn-icon-wrap chat-wrap">
+        <view class="chat-icon">🤖</view>
+      </view>
+      <view class="btn-content">
+        <text class="btn-title">AI聊天</text>
+        <text class="btn-sub">心灵伙伴</text>
+      </view>
+      <view class="btn-arrow">&gt;</view>
+    </view>
+    <view class="action-btn btn-community" bindtap="goToCommunity">
+      <view class="btn-icon-wrap hand-wrap">
+        <view class="hand-icon">🤝</view>
+      </view>
+      <view class="btn-content">
+        <text class="btn-title">心灵社区</text>
+        <text class="btn-sub">化作光明</text>
+      </view>
+      <view class="btn-arrow">&gt;</view>
+    </view>
+  </view>
+
+  <view class="sunlight-overlay" style="opacity: {{sunlightOverlay}};"></view>
+  <view class="shadow-overlay" style="opacity: {{shadowOverlay}};"></view>
+</view>

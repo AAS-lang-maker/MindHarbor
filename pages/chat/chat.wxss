@@ -1,0 +1,584 @@
+@import "../../app.wxss";
+
+.chat-page {
+  position: relative;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #e8f0f5 0%, #d4e0f0 30%, #c8d8e8 60%, #e8e0f0 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+/* 头部 */
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 60rpx 28rpx 24rpx;
+  position: relative;
+  z-index: 10;
+}
+
+.back-btn {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  backdrop-filter: blur(10rpx);
+}
+
+.back-arrow {
+  font-size: 32rpx;
+  color: var(--color-text);
+}
+
+.chat-title-group {
+  text-align: center;
+}
+
+.chat-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.chat-subtitle {
+  font-size: 22rpx;
+  color: var(--color-text-light);
+  margin-top: 4rpx;
+}
+
+.header-icon {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+}
+
+/* AI小狐狸形象 */
+.ai-character.fox {
+  position: absolute;
+  top: 170rpx;
+  left: 50rpx;
+  width: 140rpx;
+  height: 180rpx;
+  z-index: 5;
+}
+
+.fox-glow {
+  position: absolute;
+  top: -30rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 180rpx;
+  height: 180rpx;
+  background: radial-gradient(circle, rgba(255, 165, 100, 0.3) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: foxGlowPulse 3s ease-in-out infinite;
+}
+
+@keyframes foxGlowPulse {
+  0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.4; }
+  50% { transform: translateX(-50%) scale(1.15); opacity: 0.7; }
+}
+
+/* 狐狸耳朵 */
+.fox-ears {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 20rpx;
+}
+
+.fox-ear {
+  width: 32rpx;
+  height: 50rpx;
+  background: linear-gradient(135deg, #ff8c42 0%, #e06600 100%);
+  border-radius: 50% 50% 0 0;
+  position: relative;
+  animation: earWiggle 2s ease-in-out infinite;
+}
+
+.fox-ear-left {
+  transform: rotate(-15deg);
+  animation-delay: 0s;
+}
+
+.fox-ear-right {
+  transform: rotate(15deg);
+  animation-delay: 0.5s;
+}
+
+@keyframes earWiggle {
+  0%, 100% { transform: rotate(var(--rotate, -15deg)) scaleY(1); }
+  50% { transform: rotate(var(--rotate, -15deg)) scaleY(0.95); }
+}
+
+.fox-ear-left { --rotate: -15deg; }
+.fox-ear-right { --rotate: 15deg; }
+
+.ear-inner {
+  position: absolute;
+  top: 8rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18rpx;
+  height: 30rpx;
+  background: linear-gradient(135deg, #ffddd2 0%, #ffccc0 100%);
+  border-radius: 50% 50% 0 0;
+}
+
+/* 狐狸脸部 */
+.fox-face {
+  position: absolute;
+  top: 40rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90rpx;
+  height: 80rpx;
+  background: linear-gradient(135deg, #ff9a56 0%, #ff8c42 50%, #e06600 100%);
+  border-radius: 50% 50% 45% 45%;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.15);
+  animation: foxFloat 4s ease-in-out infinite;
+}
+
+@keyframes foxFloat {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-8rpx); }
+}
+
+/* 狐狸眼睛 */
+.fox-eye {
+  position: absolute;
+  top: 24rpx;
+  width: 20rpx;
+  height: 22rpx;
+}
+
+.fox-eye-left { left: 16rpx; }
+.fox-eye-right { right: 16rpx; }
+
+.eye-white {
+  width: 100%;
+  height: 100%;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.eye-pupil {
+  width: 12rpx;
+  height: 14rpx;
+  background: #2d3748;
+  border-radius: 50%;
+  position: relative;
+}
+
+.eye-shine {
+  position: absolute;
+  top: 3rpx;
+  right: 2rpx;
+  width: 4rpx;
+  height: 4rpx;
+  background: white;
+  border-radius: 50%;
+}
+
+/* 狐狸鼻子 */
+.fox-nose {
+  position: absolute;
+  top: 50rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12rpx;
+  height: 8rpx;
+  background: #1a202c;
+  border-radius: 50%;
+}
+
+/* 狐狸嘴巴 */
+.fox-mouth {
+  position: absolute;
+  top: 58rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20rpx;
+  height: 10rpx;
+}
+
+.mouth-curve {
+  width: 100%;
+  height: 100%;
+  border-bottom: 3rpx solid #1a202c;
+  border-radius: 0 0 50% 50%;
+}
+
+/* 狐狸腮红 */
+.fox-blush {
+  position: absolute;
+  top: 44rpx;
+  width: 18rpx;
+  height: 10rpx;
+  background: rgba(255, 150, 150, 0.6);
+  border-radius: 50%;
+}
+
+.fox-blush-left { left: 4rpx; }
+.fox-blush-right { right: 4rpx; }
+
+/* 狐狸身体 */
+.fox-body {
+  position: absolute;
+  bottom: 20rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70rpx;
+  height: 50rpx;
+  background: linear-gradient(135deg, #ff9a56 0%, #ff8c42 100%);
+  border-radius: 50% 50% 40% 40%;
+}
+
+/* 狐狸尾巴 */
+.fox-tail {
+  position: absolute;
+  bottom: 30rpx;
+  right: -20rpx;
+  width: 50rpx;
+  height: 30rpx;
+  background: linear-gradient(135deg, #ff8c42 0%, #e06600 50%, #ffddd2 100%);
+  border-radius: 50% 0 50% 50%;
+  transform: rotate(45deg);
+  animation: tailWag 1.5s ease-in-out infinite;
+  transform-origin: left center;
+}
+
+@keyframes tailWag {
+  0%, 100% { transform: rotate(45deg); }
+  50% { transform: rotate(55deg); }
+}
+
+/* 聊天消息列表 */
+.chat-messages {
+  flex: 1;
+  padding: 200rpx 32rpx 280rpx 32rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.message-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.message-item {
+  display: flex;
+  gap: 16rpx;
+}
+
+.message-item.user-message {
+  flex-direction: row-reverse;
+}
+
+.message-avatar {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ai-avatar {
+  background: linear-gradient(135deg, #a8c8e6 0%, #88b0d6 100%);
+}
+
+.user-avatar {
+  background: linear-gradient(135deg, #4a7c59 0%, #3a6c49 100%);
+}
+
+.avatar-inner {
+  font-size: 22rpx;
+  color: white;
+  font-weight: 500;
+}
+
+.message-content {
+  max-width: 70%;
+  padding: 20rpx 24rpx;
+  border-radius: 24rpx;
+  position: relative;
+}
+
+.ai-message .message-content {
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 24rpx 24rpx 24rpx 8rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.user-message .message-content {
+  background: linear-gradient(135deg, #4a7c59 0%, #3a6c49 100%);
+  border-radius: 24rpx 24rpx 8rpx 24rpx;
+}
+
+.message-text {
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+.ai-message .message-text {
+  color: var(--color-text);
+}
+
+.user-message .message-text {
+  color: white;
+}
+
+/* 快捷功能按钮 - 森林小动物主题 */
+.quick-actions {
+  display: flex;
+  gap: 20rpx;
+  padding: 0 32rpx 20rpx;
+  position: relative;
+  z-index: 10;
+}
+
+.action-card {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(16rpx);
+  border-radius: 24rpx;
+  padding: 24rpx 16rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+  border: 1rpx solid rgba(255, 255, 255, 0.8);
+  transition: all 0.3s ease;
+}
+
+.action-card:active {
+  transform: scale(0.92);
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.06);
+}
+
+/* 海豚呼吸 - 海洋主题 */
+.breathing-card {
+  background: linear-gradient(135deg, rgba(135, 206, 250, 0.6) 0%, rgba(70, 130, 180, 0.6) 100%);
+  border-color: rgba(135, 206, 250, 0.4);
+}
+
+/* 森林冥想 - 森林主题 */
+.forest-card {
+  background: linear-gradient(135deg, rgba(144, 238, 144, 0.6) 0%, rgba(85, 107, 47, 0.6) 100%);
+  border-color: rgba(144, 238, 144, 0.4);
+}
+
+/* 夜听森林 - 萤火虫主题 */
+.firefly-card {
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.3) 0%, rgba(139, 90, 43, 0.5) 100%);
+  border-color: rgba(255, 215, 0, 0.4);
+}
+
+/* 智慧咨询 - 猫头鹰主题 */
+.owl-card {
+  background: linear-gradient(135deg, rgba(169, 169, 169, 0.6) 0%, rgba(70, 70, 70, 0.6) 100%);
+  border-color: rgba(169, 169, 169, 0.4);
+}
+
+/* 图标容器 */
+.action-icon-wrapper {
+  position: relative;
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-icon {
+  font-size: 44rpx;
+  z-index: 2;
+  animation: iconFloat 3s ease-in-out infinite;
+}
+
+@keyframes iconFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6rpx); }
+}
+
+/* 海豚波浪效果 */
+.dolphin .wave {
+  position: absolute;
+  width: 40rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: rgba(135, 206, 250, 0.5);
+  animation: waveMove 2s ease-in-out infinite;
+}
+
+.dolphin .wave-1 {
+  top: 50%;
+  left: 100%;
+  animation-delay: 0s;
+}
+
+.dolphin .wave-2 {
+  top: 60%;
+  left: 120%;
+  animation-delay: 0.5s;
+}
+
+@keyframes waveMove {
+  0% { transform: translateX(0) scaleX(1); opacity: 0; }
+  50% { opacity: 0.8; }
+  100% { transform: translateX(40rpx) scaleX(0.5); opacity: 0; }
+}
+
+/* 森林叶子效果 */
+.forest .leaf {
+  position: absolute;
+  font-size: 20rpx;
+  animation: leafFall 3s ease-in-out infinite;
+}
+
+.forest .leaf-1 {
+  top: -10rpx;
+  right: -10rpx;
+  animation-delay: 0s;
+}
+
+.forest .leaf-2 {
+  top: 10rpx;
+  right: -5rpx;
+  animation-delay: 1.5s;
+}
+
+@keyframes leafFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(30rpx) rotate(360deg); opacity: 0; }
+}
+
+/* 萤火虫效果 */
+.firefly .firefly {
+  position: absolute;
+  width: 8rpx;
+  height: 8rpx;
+  background: #ffff00;
+  border-radius: 50%;
+  box-shadow: 0 0 10rpx #ffff00, 0 0 20rpx #ffff00;
+  animation: fireflyFloat 2.5s ease-in-out infinite;
+}
+
+.firefly .firefly-1 {
+  top: 10rpx;
+  right: 5rpx;
+  animation-delay: 0s;
+}
+
+.firefly .firefly-2 {
+  bottom: 15rpx;
+  right: 0;
+  animation-delay: 1.2s;
+}
+
+@keyframes fireflyFloat {
+  0%, 100% { transform: translate(0, 0); opacity: 0.3; }
+  25% { transform: translate(10rpx, -10rpx); opacity: 1; }
+  50% { transform: translate(-5rpx, -15rpx); opacity: 0.6; }
+  75% { transform: translate(15rpx, -5rpx); opacity: 1; }
+}
+
+.action-label {
+  font-size: 24rpx;
+  color: var(--color-text);
+  font-weight: 600;
+  text-shadow: 0 1rpx 2rpx rgba(255, 255, 255, 0.5);
+}
+
+/* 输入框区域 */
+.input-area {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20rpx);
+  padding: 20rpx 28rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.06);
+  z-index: 100;
+}
+
+.input-tools {
+  display: flex;
+  gap: 16rpx;
+}
+
+.tool-btn {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(74, 124, 89, 0.1);
+  border-radius: 50%;
+}
+
+.tool-icon {
+  font-size: 32rpx;
+}
+
+.input-wrap {
+  flex: 1;
+  background: rgba(240, 244, 232, 0.8);
+  border-radius: 32rpx;
+  padding: 0 24rpx;
+}
+
+.chat-input {
+  width: 100%;
+  height: 64rpx;
+  font-size: 28rpx;
+  color: var(--color-text);
+}
+
+.send-btn {
+  width: 88rpx;
+  height: 64rpx;
+  background: linear-gradient(135deg, #4a7c59 0%, #3a6c49 100%);
+  border-radius: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.send-btn[disabled] {
+  background: #ccc;
+}
+
+.send-text {
+  font-size: 28rpx;
+  color: white;
+  font-weight: 500;
+}

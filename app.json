@@ -1,0 +1,48 @@
+{
+  "pages": [
+    "pages/farm/farm",
+    "pages/chat/chat",
+    "pages/voice/voice",
+    "pages/community/community",
+    "pages/profile/profile",
+    "pages/forest/forest",
+    "pages/diary/diary",
+    "pages/history/history"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#f0f4e8",
+    "navigationBarTitleText": "心灵农场",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f0f4e8"
+  },
+  "tabBar": {
+    "color": "#7a8a6e",
+    "selectedColor": "#4a7c59",
+    "backgroundColor": "#f0f4e8",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/farm/farm",
+        "text": "农场",
+        "iconPath": "assets/tab-farm.png",
+        "selectedIconPath": "assets/tab-farm-active.png"
+      },
+      {
+        "pagePath": "pages/community/community",
+        "text": "社区",
+        "iconPath": "assets/tab-community.png",
+        "selectedIconPath": "assets/tab-community-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "assets/tab-profile.png",
+        "selectedIconPath": "assets/tab-profile-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

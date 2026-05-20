@@ -1,0 +1,135 @@
+<view class="page-container chat-page">
+  <!-- 自定义头部 -->
+  <view class="chat-header">
+    <view class="back-btn" bindtap="goBack">
+      <view class="back-arrow">←</view>
+    </view>
+    <view class="chat-title-group">
+      <text class="chat-title">AI舒缓聊天</text>
+      <text class="chat-subtitle">你好，私语心港</text>
+    </view>
+    <view class="header-icon">💫</view>
+  </view>
+
+  <!-- AI小狐狸形象 -->
+  <view class="ai-character fox">
+    <view class="fox-glow"></view>
+    <!-- 狐狸耳朵 -->
+    <view class="fox-ears">
+      <view class="fox-ear fox-ear-left">
+        <view class="ear-inner"></view>
+      </view>
+      <view class="fox-ear fox-ear-right">
+        <view class="ear-inner"></view>
+      </view>
+    </view>
+    <!-- 狐狸脸部 -->
+    <view class="fox-face">
+      <!-- 狐狸眼睛 -->
+      <view class="fox-eye fox-eye-left">
+        <view class="eye-white">
+          <view class="eye-pupil">
+            <view class="eye-shine"></view>
+          </view>
+        </view>
+      </view>
+      <view class="fox-eye fox-eye-right">
+        <view class="eye-white">
+          <view class="eye-pupil">
+            <view class="eye-shine"></view>
+          </view>
+        </view>
+      </view>
+      <!-- 狐狸鼻子 -->
+      <view class="fox-nose"></view>
+      <!-- 狐狸嘴巴 -->
+      <view class="fox-mouth">
+        <view class="mouth-curve"></view>
+      </view>
+      <!-- 狐狸腮红 -->
+      <view class="fox-blush fox-blush-left"></view>
+      <view class="fox-blush fox-blush-right"></view>
+    </view>
+    <!-- 狐狸身体 -->
+    <view class="fox-body"></view>
+    <!-- 狐狸尾巴 -->
+    <view class="fox-tail"></view>
+  </view>
+
+  <!-- 聊天消息列表 -->
+  <scroll-view class="chat-messages" scroll-y="true" scroll-into-view="{{scrollToId}}" enhanced show-scrollbar="false">
+    <view class="message-list">
+      <!-- 欢迎消息 -->
+      <view class="message-item ai-message">
+        <view class="message-avatar ai-avatar">
+          <view class="avatar-inner">AI</view>
+        </view>
+        <view class="message-content">
+          <text class="message-text">你好，我是你的AI心灵伙伴，有什么想聊的吗？</text>
+        </view>
+      </view>
+
+      <!-- 聊天消息 -->
+      <view wx:for="{{messages}}" wx:key="index" id="msg-{{index}}" class="message-item {{item.type === 'user' ? 'user-message' : 'ai-message'}}">
+        <view class="message-avatar {{item.type === 'user' ? 'user-avatar' : 'ai-avatar'}}">
+          <view class="avatar-inner">{{item.type === 'user' ? '你' : 'AI'}}</view>
+        </view>
+        <view class="message-content">
+          <text class="message-text">{{item.content}}</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 快捷功能按钮 - 森林小动物主题 -->
+  <view class="quick-actions">
+    <view class="action-card breathing-card" bindtap="startBreathing">
+      <view class="action-icon-wrapper dolphin">
+        <view class="action-icon">🐬</view>
+        <view class="wave wave-1"></view>
+        <view class="wave wave-2"></view>
+      </view>
+      <text class="action-label">海豚呼吸</text>
+    </view>
+    <view class="action-card forest-card" bindtap="startMeditation">
+      <view class="action-icon-wrapper forest">
+        <view class="action-icon">🐿️</view>
+        <view class="leaf leaf-1"></view>
+        <view class="leaf leaf-2"></view>
+      </view>
+      <text class="action-label">森林冥想</text>
+    </view>
+    <view class="action-card firefly-card" bindtap="startMusic">
+      <view class="action-icon-wrapper firefly">
+        <view class="action-icon">🦉</view>
+        <view class="firefly firefly-1"></view>
+        <view class="firefly firefly-2"></view>
+      </view>
+      <text class="action-label">夜听森林</text>
+    </view>
+    <view class="action-card owl-card" bindtap="startConsult">
+      <view class="action-icon-wrapper owl">
+        <view class="action-icon">🦉</view>
+      </view>
+      <text class="action-label">智慧咨询</text>
+    </view>
+  </view>
+
+  <!-- 输入框区域 -->
+  <view class="input-area">
+    <view class="input-tools">
+      <view class="tool-btn" bindtap="toggleVoice">
+        <view class="tool-icon">{{voiceMode ? '🎙️' : '🔤'}}</view>
+      </view>
+      <view class="tool-btn" bindtap="showEmoji">
+        <view class="tool-icon">😊</view>
+      </view>
+    </view>
+    <view class="input-wrap">
+      <input class="chat-input" placeholder="输入消息..." value="{{inputValue}}" bindinput="onInput" bindconfirm="sendMessage" adjust-position="true" />
+    </view>
+    <view class="send-btn" bindtap="sendMessage" disabled="{{!inputValue.trim()}}">
+      <text class="send-text">发送</text>
+    </view>
+  </view>
+</view>

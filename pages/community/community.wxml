@@ -1,0 +1,64 @@
+<view class="page-container community-page">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input-wrap">
+      <view class="search-icon">🔍</view>
+      <input class="search-input" placeholder="搜索农场的话题..." bindinput="onSearchInput" />
+    </view>
+  </view>
+
+  <!-- 表情标签 -->
+  <view class="mood-tags">
+    <view class="mood-tag {{currentMood === 'all' ? 'active' : ''}}" bindtap="selectMood" data-mood="all">
+      <text class="mood-emoji">😊</text>
+    </view>
+    <view class="mood-tag {{currentMood === 'happy' ? 'active' : ''}}" bindtap="selectMood" data-mood="happy">
+      <text class="mood-emoji">😄</text>
+    </view>
+    <view class="mood-tag {{currentMood === 'sad' ? 'active' : ''}}" bindtap="selectMood" data-mood="sad">
+      <text class="mood-emoji">😢</text>
+    </view>
+    <view class="mood-tag {{currentMood === 'anxious' ? 'active' : ''}}" bindtap="selectMood" data-mood="anxious">
+      <text class="mood-emoji">😰</text>
+    </view>
+  </view>
+
+  <!-- 帖子列表 -->
+  <view class="feed-list">
+    <view class="feed-card" wx:for="{{posts}}" wx:key="id">
+      <view class="feed-header">
+        <view class="feed-avatar">
+          <view class="avatar-circle">{{item.avatar}}</view>
+        </view>
+        <view class="feed-author">
+          <text class="author-name">{{item.author}}</text>
+          <text class="author-time data-text">{{item.time}}</text>
+        </view>
+        <view class="feed-more">⋯</view>
+      </view>
+      <view class="feed-content">{{item.content}}</view>
+      <view class="feed-tags">
+        <text class="feed-tag" wx:for="{{item.tags}}" wx:key="index" wx:for-item="tag">{{tag}}</text>
+      </view>
+      <view class="feed-actions">
+        <view class="feed-action {{item.hugged ? 'hugged' : ''}}" bindtap="onHug" data-id="{{item.id}}">
+          <text class="action-icon">🤗</text>
+          <text class="action-text">树抱 <text class="action-count">{{item.hugs}}</text></text>
+        </view>
+        <view class="feed-action" bindtap="onComment" data-id="{{item.id}}">
+          <text class="action-icon">💬</text>
+          <text class="action-text">评论</text>
+        </view>
+        <view class="feed-action" bindtap="onShare" data-id="{{item.id}}">
+          <text class="action-icon">🔄</text>
+          <text class="action-text">传递 <text class="action-count">{{item.shares}}</text></text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 发帖按钮 -->
+  <view class="fab-post" bindtap="showPostDialog">
+    <text class="fab-icon">+</text>
+  </view>
+</view>

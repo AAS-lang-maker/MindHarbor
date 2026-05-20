@@ -1,0 +1,142 @@
+[
+  {
+    "id": "S-01",
+    "emotion": "sad",
+    "riskLevel": "high",
+    "vitality": 84,
+    "lastActive": "2026-05-17T09:11:08.005Z"
+  },
+  {
+    "id": "S-02",
+    "emotion": "anxious",
+    "riskLevel": "low",
+    "vitality": 52,
+    "lastActive": "2026-05-17T09:11:08.007Z"
+  },
+  {
+    "id": "S-03",
+    "emotion": "happy",
+    "riskLevel": "low",
+    "vitality": 86,
+    "lastActive": "2026-05-17T09:11:08.007Z"
+  },
+  {
+    "id": "S-04",
+    "emotion": "anxious",
+    "riskLevel": "medium",
+    "vitality": 85,
+    "lastActive": "2026-05-17T09:11:08.007Z"
+  },
+  {
+    "id": "S-05",
+    "emotion": "anxious",
+    "riskLevel": "high",
+    "vitality": 45,
+    "lastActive": "2026-05-17T09:11:08.007Z"
+  },
+  {
+    "id": "S-06",
+    "emotion": "calm",
+    "riskLevel": "low",
+    "vitality": 87,
+    "lastActive": "2026-05-17T09:11:08.007Z"
+  },
+  {
+    "id": "S-07",
+    "emotion": "anxious",
+    "riskLevel": "high",
+    "vitality": 91,
+    "lastActive": "2026-05-17T09:11:08.007Z"
+  },
+  {
+    "id": "S-08",
+    "emotion": "anxious",
+    "riskLevel": "low",
+    "vitality": 95,
+    "lastActive": "2026-05-17T09:11:08.007Z"
+  },
+  {
+    "id": "S-09",
+    "emotion": "sad",
+    "riskLevel": "low",
+    "vitality": 50,
+    "lastActive": "2026-05-17T09:11:08.007Z"
+  },
+  {
+    "id": "S-10",
+    "emotion": "calm",
+    "riskLevel": "low",
+    "vitality": 80,
+    "lastActive": "2026-05-17T09:11:08.007Z"
+  },
+  {
+    "id": "S-11",
+    "emotion": "sad",
+    "riskLevel": "medium",
+    "vitality": 93,
+    "lastActive": "2026-05-17T09:11:08.007Z"
+  },
+  {
+    "id": "S-12",
+    "emotion": "sad",
+    "riskLevel": "low",
+    "vitality": 70,
+    "lastActive": "2026-05-17T09:11:08.007Z"
+  },
+  {
+    "id": "S-13",
+    "emotion": "sad",
+    "riskLevel": "low",
+    "vitality": 73,
+    "lastActive": "2026-05-17T09:11:08.007Z"
+  },
+  {
+    "id": "S-14",
+    "emotion": "calm",
+    "riskLevel": "medium",
+    "vitality": 81,
+    "lastActive": "2026-05-17T09:11:08.007Z"
+  },
+  {
+    "id": "S-15",
+    "emotion": "anxious",
+    "riskLevel": "high",
+    "vitality": 58,
+    "lastActive": "2026-05-17T09:11:08.007Z"
+  },
+  {
+    "id": "S-16",
+    "emotion": "calm",
+    "riskLevel": "high",
+    "vitality": 44,
+    "lastActive": "2026-05-17T09:11:08.007Z"
+  },
+  {
+    "id": "S-17",
+    "emotion": "calm",
+    "riskLevel": "low",
+    "vitality": 80,
+    "lastActive": "2026-05-17T09:11:08.007Z"
+  },
+  {
+    "id": "S-18",
+    "emotion": "anxious",
+    "riskLevel": "medium",
+    "vitality": 87,
+    "lastActive": "2026-05-17T09:11:08.007Z"
+  },
+  {
+    "id": "S-19",
+    "emotion": "happy",
+    "riskLevel": "medium",
+    "vitality": 87,
+    "lastActive": "2026-05-17T09:11:08.007Z"
+  },
+  {
+    "id": "S-20",
+    "emotion": "sad",
+    "riskLevel": "medium",
+    "vitality": 70,
+    "lastActive": "2026-05-17T09:11:08.007Z"
+  }
+]

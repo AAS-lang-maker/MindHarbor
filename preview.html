@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Symbiosis 心灵农场 - 微信小程序预览</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: #1a1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+.phone {
+  width: 375px;
+  height: 812px;
+  background: #000;
+  border-radius: 50px;
+  padding: 12px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  position: relative;
+}
+.screen {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #d4e5bc 0%, #c8dbaa 40%, #b8cf98 100%);
+  border-radius: 40px;
+  overflow: hidden;
+  position: relative;
+}
+.notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 160px;
+  height: 32px;
+  background: #000;
+  border-radius: 0 0 20px 20px;
+  z-index: 100;
+}
+
+/* 农场页 */
+.farm-content {
+  padding: 52px 16px 80px;
+  height: 100%;
+  overflow-y: auto;
+}
+.farm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.hamburger { display: flex; flex-direction: column; gap: 5px; }
+.hamburger span { display: block; width: 20px; height: 2px; background: #2d3a1e; border-radius: 1px; }
+.status-label { font-size: 12px; color: #7a8a6e; }
+.status-value { font-size: 16px; font-weight: 600; color: #4a7c59; }
+.bell { font-size: 20px; position: relative; }
+.badge { position: absolute; top: -4px; right: -4px; width: 14px; height: 14px; background: #e53935; border-radius: 50%; color: white; font-size: 9px; display: flex; align-items: center; justify-content: center; }
+
+.weather { display: flex; flex-direction: column; align-items: center; margin-bottom: 8px; }
+.sun-wrap { width: 60px; height: 60px; position: relative; }
+.sun-core { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 36px; height: 36px; background: radial-gradient(circle, #ffd93d 0%, #ffb300 100%); border-radius: 50%; box-shadow: 0 0 12px rgba(255,217,61,0.35); }
+.sun-face { position: relative; width: 100%; height: 100%; }
+.se { position: absolute; width: 4px; height: 4px; background: #333; border-radius: 50%; top: 10px; }
+.se:first-of-type { left: 8px; }
+.se:last-of-type { right: 8px; }
+.sm { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 12px; height: 5px; border-bottom: 2px solid #333; border-radius: 0 0 50% 50%; }
+.wm { font-size: 14px; color: #2d3a1e; font-weight: 500; }
+.wc { font-size: 12px; color: #7a8a6e; }
+
+.garden { position: relative; height: 280px; display: flex; align-items: flex-end; justify-content: center; margin: 0 8px; }
+.tree-tag { position: absolute; top: 12px; left: 12px; font-size: 11px; color: #5a6b47; padding: 4px 12px; border-radius: 12px; background: rgba(255,255,255,0.5); backdrop-filter: blur(10px); z-index: 5; }
+.tree-wrap { position: relative; width: 200px; height: 260px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+.crown { position: relative; width: 180px; height: 150px; }
+.cl { position: absolute; border-radius: 50%; background: radial-gradient(ellipse at 50% 65%, #6b9e78 0%, #4a7c59 50%, #3a6b49 100%); }
+.cl1 { width: 170px; height: 90px; bottom: 0; left: 5px; }
+.cl2 { width: 130px; height: 75px; bottom: 40px; left: 25px; }
+.cl3 { width: 100px; height: 60px; bottom: 80px; left: 40px; }
+.cg { position: absolute; top: 10px; left: 50px; width: 80px; height: 40px; background: radial-gradient(ellipse, rgba(255,255,255,0.12) 0%, transparent 70%); border-radius: 50%; }
+.ff { position: absolute; width: 5px; height: 5px; background: #ffd93d; border-radius: 50%; box-shadow: 0 0 8px rgba(255,217,61,0.4); animation: ff 4s ease-in-out infinite; }
+.ff1 { top: 20%; left: 10%; }
+.ff2 { top: 10%; right: 20%; animation-delay: 1s; }
+.ff3 { top: 40%; left: 5%; animation-delay: 2s; }
+@keyframes ff { 0%,100% { transform: translate(0,0); opacity: 0; } 30% { opacity: 1; } 50% { transform: translate(15px,-12px); } 100% { transform: translate(-8px,-22px); opacity: 0; } }
+.trunk { width: 24px; height: 80px; background: linear-gradient(90deg, #5a3a1a 0%, #8b6239 35%, #6b4220 100%); border-radius: 4px 4px 0 0; position: relative; }
+.roots { position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%); width: 100px; height: 14px; }
+.rt { position: absolute; bottom: 0; width: 20px; height: 8px; background: linear-gradient(90deg, #5a3a1a 0%, #4a2e15 100%); border-radius: 0 0 50% 50%; }
+.rt1 { left: 15px; transform: rotate(-20deg); }
+.rt2 { left: 40px; }
+.rt3 { left: 65px; transform: rotate(20deg); }
+
+.sleep-fox { position: absolute; bottom: 12px; right: 20px; width: 80px; height: 55px; }
+.sf-t { position: absolute; right: 0; top: 5px; width: 48px; height: 36px; background: linear-gradient(135deg, #f0a070 0%, #e8834f 100%); border-radius: 50%; transform: rotate(-15deg); }
+.sf-tt { position: absolute; right: 0; top: 0; width: 22px; height: 22px; background: #f5f0e0; border-radius: 50%; }
+.sf-to { position: absolute; left: 16px; top: 12px; width: 42px; height: 32px; background: linear-gradient(135deg, #e8834f 0%, #d4713d 100%); border-radius: 50%; }
+.sf-h { position: absolute; left: 0; top: 10px; width: 28px; height: 26px; background: linear-gradient(135deg, #e8834f 0%, #d4713d 100%); border-radius: 50%; }
+.sf-el, .sf-er { position: absolute; top: -8px; width: 10px; height: 14px; background: #e8834f; border-radius: 50% 50% 0 0; }
+.sf-el { left: 1px; transform: rotate(-15deg); }
+.sf-er { right: 1px; transform: rotate(15deg); }
+.sf-ns { position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); width: 5px; height: 4px; background: #222; border-radius: 50%; }
+.sl { position: absolute; top: 9px; font-size: 10px; color: #333; font-weight: 600; }
+.sl-l { left: 5px; }
+.sl-r { right: 5px; }
+.sz { position: absolute; font-size: 14px; color: #7a8a6e; opacity: 0; }
+.sz1 { top: -6px; right: 0; animation: zf 3s ease-in-out infinite; }
+.sz2 { top: -16px; right: -10px; font-size: 10px; animation: zf 3s ease-in-out infinite 1.5s; }
+@keyframes zf { 0% { opacity: 0; transform: translateY(0); } 50% { opacity: 0.8; } 100% { opacity: 0; transform: translateY(-12px) translateX(5px); } }
+
+.sap { position: absolute; bottom: 12px; left: 40px; width: 20px; height: 35px; }
+.ss { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 2px; height: 20px; background: #5a9e5f; }
+.spl { position: absolute; width: 10px; height: 10px; background: #6baf6f; border-radius: 50% 0 50% 0; }
+.spl1 { top: 6px; left: 1px; transform: rotate(-30deg); }
+.spl2 { top: 10px; right: 1px; transform: rotate(120deg); }
+.rock { position: absolute; bottom: 10px; right: 100px; width: 18px; height: 12px; background: linear-gradient(180deg, #aaa 0%, #888 100%); border-radius: 50% 50% 30% 30%; }
+.flower { position: absolute; bottom: 16px; left: 70px; width: 8px; height: 8px; background: #ff9800; border-radius: 50%; box-shadow: 0 0 6px rgba(255,152,0,0.4); }
+
+.actions { display: flex; gap: 12px; padding: 16px 8px 20px; }
+.act-btn { flex: 1; background: rgba(255,255,255,0.78); backdrop-filter: blur(15px); border-radius: 18px; padding: 18px 14px; display: flex; align-items: center; gap: 10px; box-shadow: 0 3px 12px rgba(0,0,0,0.06); border: 1px solid rgba(255,255,255,0.5); }
+.act-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.mic-bg { background: rgba(74,124,89,0.1); }
+.hand-bg { background: rgba(232,131,79,0.1); }
+.ac { flex: 1; }
+.ac-t { display: block; font-size: 15px; font-weight: 600; color: #2d3a1e; }
+.ac-s { font-size: 12px; color: #7a8a6e; margin-top: 2px; }
+.ac-a { font-size: 16px; color: #a0b090; font-weight: 300; }
+
+/* 社区页 */
+.comm-content { padding: 52px 12px 80px; height: 100%; overflow-y: auto; background: linear-gradient(180deg, #f0f4e8 0%, #e4ebd8 100%); }
+.search { padding: 8px 4px 10px; }
+.si { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.8); border-radius: 24px; padding: 10px 18px; box-shadow: 0 1px 6px rgba(0,0,0,0.04); }
+.si input { border: none; outline: none; flex: 1; font-size: 14px; background: transparent; color: #2d3a1e; }
+.moods { display: flex; gap: 10px; padding: 0 4px 10px; }
+.mt { width: 44px; height: 44px; background: rgba(255,255,255,0.6); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; cursor: pointer; transition: all 0.2s; }
+.mt:hover, .mt.active { background: rgba(255,255,255,0.9); box-shadow: 0 3px 10px rgba(0,0,0,0.08); }
+.fc { background: rgba(255,255,255,0.8); border-radius: 18px; padding: 18px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+.fh { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.av { width: 40px; height: 40px; background: linear-gradient(135deg, #8d9e7e 0%, #6b7b5e 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 14px; font-weight: 600; flex-shrink: 0; }
+.fa { flex: 1; }
+.fn { font-size: 14px; font-weight: 600; color: #2d3a1e; display: block; }
+.ft { font-size: 11px; color: #7a8a6e; }
+.fm { font-size: 22px; color: #a0b090; cursor: pointer; }
+.fct { font-size: 14px; line-height: 1.7; color: #2d3a1e; margin-bottom: 10px; }
+.ftgs { display: flex; gap: 6px; margin-bottom: 12px; }
+.ftg { font-size: 11px; padding: 3px 12px; background: rgba(74,124,89,0.08); color: #4a7c59; border-radius: 12px; }
+.fas { display: flex; gap: 18px; border-top: 1px solid rgba(0,0,0,0.04); padding-top: 10px; }
+.fa2 { display: flex; align-items: center; gap: 4px; color: #7a8a6e; cursor: pointer; font-size: 12px; }
+.fa2:hover, .fa2.hugged { color: #e53935; }
+.fai { font-size: 16px; }
+
+/* 个人中心 */
+.prof-content { padding: 52px 12px 80px; height: 100%; overflow-y: auto; background: linear-gradient(180deg, #f0f4e8 0%, #e4ebd8 100%); }
+.user-card2 { padding: 20px 8px; }
+.ua { display: flex; align-items: center; gap: 16px; }
+.fal { width: 72px; height: 72px; position: relative; flex-shrink: 0; }
+.fhl { position: relative; width: 100%; height: 100%; background: linear-gradient(135deg, #e8834f 0%, #d4713d 100%); border-radius: 50%; }
+.fel, .fer { position: absolute; top: -6px; width: 22px; height: 24px; background: linear-gradient(135deg, #e8834f 0%, #c46335 100%); border-radius: 50% 50% 0 0; }
+.fel { left: 4px; transform: rotate(-15deg); }
+.fer { right: 4px; transform: rotate(15deg); }
+.fey { position: absolute; width: 10px; height: 10px; background: #1a1a1a; border-radius: 50%; top: 26px; }
+.feyl { left: 16px; }
+.feyr { right: 16px; }
+.fns { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); width: 8px; height: 6px; background: #222; border-radius: 50%; }
+.fsl { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); width: 20px; height: 10px; border-bottom: 2px solid #222; border-radius: 0 0 50% 50%; }
+.ui2 { flex: 1; }
+.un2 { font-size: 20px; font-weight: 700; color: #2d3a1e; display: block; }
+.us2 { margin-top: 4px; font-size: 14px; color: #7a8a6e; }
+.usv { color: #4a7c59; font-weight: 600; }
+
+.fo2 { margin: 0 8px 16px; padding: 16px; background: rgba(255,255,255,0.7); backdrop-filter: blur(15px); border-radius: 18px; box-shadow: 0 3px 12px rgba(0,0,0,0.06); border: 1px solid rgba(255,255,255,0.5); }
+.fot2 { font-size: 15px; font-weight: 600; color: #2d3a1e; margin-bottom: 12px; display: block; }
+.fss { display: flex; align-items: center; justify-content: space-around; }
+.fs2 { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.fsv { font-size: 22px; font-weight: 700; color: #4a7c59; }
+.fsl2 { font-size: 12px; color: #7a8a6e; }
+.fd { width: 1px; height: 36px; background: rgba(0,0,0,0.08); }
+
+.menu2 { padding: 0 8px; }
+.mttl { font-size: 14px; font-weight: 600; color: #2d3a1e; margin-bottom: 10px; padding-left: 4px; display: block; }
+.ml2 { background: rgba(255,255,255,0.7); backdrop-filter: blur(15px); border-radius: 18px; box-shadow: 0 1px 6px rgba(0,0,0,0.04); border: 1px solid rgba(255,255,255,0.5); overflow: hidden; }
+.mi2 { display: flex; align-items: center; gap: 14px; padding: 16px 14px; border-bottom: 1px solid rgba(0,0,0,0.04); cursor: pointer; transition: background 0.2s; }
+.mi2:hover { background: rgba(0,0,0,0.02); }
+.mi2:last-child { border-bottom: none; }
+.mic2 { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 18px; }
+.mcn { flex: 1; }
+.mcnm { font-size: 15px; font-weight: 600; color: #2d3a1e; display: block; }
+.mcnd { font-size: 12px; color: #7a8a6e; margin-top: 2px; }
+.ma2 { font-size: 16px; color: #a0b090; font-weight: 300; }
+
+/* 教师端 */
+.forest-content { padding: 52px 12px 40px; height: 100%; overflow-y: auto; background: linear-gradient(180deg, #c8dbaa 0%, #a8c388 100%); }
+.vit { margin: 0 8px 12px; padding: 16px; background: rgba(255,255,255,0.65); backdrop-filter: blur(15px); border-radius: 18px; display: flex; align-items: center; gap: 12px; box-shadow: 0 6px 18px rgba(0,0,0,0.06); border: 1px solid rgba(255,255,255,0.4); }
+.vl { font-size: 14px; font-weight: 600; color: #2d3a1e; flex: 1; }
+.vi { display: flex; gap: 6px; font-size: 20px; }
+.vv { font-size: 28px; font-weight: 700; color: #4a7c59; min-width: 60px; text-align: right; }
+
+.alert-s { margin: 0 8px 12px; }
+.al2 { display: flex; align-items: center; gap: 12px; padding: 12px 16px; margin-bottom: 8px; border-radius: 14px; backdrop-filter: blur(12px); }
+.ao { background: rgba(255,152,0,0.12); border: 1px solid rgba(255,152,0,0.2); }
+.ar { background: rgba(229,57,53,0.12); border: 1px solid rgba(229,57,53,0.2); }
+.ae { font-size: 24px; }
+.ab { flex: 1; }
+.alb { display: block; font-size: 13px; font-weight: 600; }
+.ao .alb { color: #ff9800; }
+.ar .alb { color: #e53935; }
+.alt { font-size: 12px; color: #5a6b47; margin-top: 2px; display: block; }
+
+.fgs { margin: 0 8px 12px; padding: 16px; background: rgba(255,255,255,0.5); backdrop-filter: blur(12px); border-radius: 18px; }
+.fgt { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.fgt text { font-size: 14px; font-weight: 600; color: #2d3a1e; }
+.fgt .fgsub { font-size: 11px; color: #7a8a6e; font-weight: 400; }
+.fg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.fcell { display: flex; flex-direction: column; align-items: center; padding: 10px 4px; background: rgba(255,255,255,0.55); border-radius: 12px; gap: 4px; }
+.fcell.withered .fcrn { background: radial-gradient(ellipse at 50% 60%, #999 0%, #777 70%); }
+.fcell.medium .fcrn { background: radial-gradient(ellipse at 50% 60%, #b8a050 0%, #a08840 70%); }
+.ftr { position: relative; width: 32px; height: 38px; }
+.fcrn { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 30px; height: 24px; background: radial-gradient(ellipse at 50% 60%, #5a9e5f 0%, #4a7c59 70%); border-radius: 50%; }
+.ftrk { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 5px; height: 12px; background: linear-gradient(90deg, #5a3a1a 0%, #6b4220 100%); border-radius: 2px; }
+.fcid { font-size: 10px; color: #5a6b47; }
+.fcb { width: 80%; height: 3px; background: rgba(0,0,0,0.06); border-radius: 2px; overflow: hidden; }
+.fcf { height: 100%; border-radius: 2px; }
+.fcf.low { background: #4caf50; }
+.fcf.medium { background: #ff9800; }
+.fcf.withered { background: #f44336; }
+
+.sc2 { margin: 0 8px; padding: 14px; background: rgba(255,255,255,0.55); border-radius: 14px; }
+.sct { font-size: 14px; font-weight: 600; color: #2d3a1e; margin-bottom: 8px; display: block; }
+.scst { display: flex; align-items: center; gap: 12px; }
+.scst2 { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.scl { font-size: 11px; color: #7a8a6e; }
+.scv { font-size: 20px; font-weight: 700; color: #4a7c59; }
+.privacy { text-align: center; font-size: 11px; color: #a0b090; margin-top: 12px; }
+
+/* Tab bar */
+.tabbar { position: absolute; bottom: 0; left: 0; right: 0; height: 70px; background: rgba(240,244,232,0.92); backdrop-filter: blur(20px); display: flex; align-items: center; justify-content: space-around; border-top: 1px solid rgba(255,255,255,0.5); padding-bottom: 10px; z-index: 50; border-radius: 0 0 40px 40px; }
+.tb { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 20px; color: #7a8a6e; cursor: pointer; transition: color 0.2s; border-radius: 12px; }
+.tb:hover, .tb.active { color: #4a7c59; background: rgba(74,124,89,0.08); }
+.tbi { font-size: 22px; }
+.tbl { font-size: 10px; }
+
+.fab { position: absolute; right: 16px; bottom: 90px; width: 52px; height: 52px; background: linear-gradient(135deg, #4a7c59 0%, #6b9e78 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; color: white; font-weight: 300; box-shadow: 0 6px 20px rgba(74,124,89,0.35); z-index: 40; cursor: pointer; }
+
+.page-indicator { position: absolute; top: 50%; right: -40px; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; z-index: 200; }
+.pi { width: 12px; height: 12px; border-radius: 50%; background: #4a7c59; opacity: 0.3; cursor: pointer; transition: all 0.3s; }
+.pi.active { opacity: 1; transform: scale(1.3); }
+
+.screens-wrap { display: flex; gap: 30px; align-items: flex-start; }
+.title-bar { position: absolute; top: -50px; left: 0; right: 0; text-align: center; color: #888; font-size: 13px; letter-spacing: 2px; }
+</style>
+</head>
+<body>
+
+<div class="screens-wrap">
+
+<!-- 农场页 -->
+<div class="phone">
+  <div class="screen">
+    <div class="notch"></div>
+    <div class="farm-content">
+      <div class="farm-header">
+        <div class="hamburger"><span></span><span></span><span></span></div>
+        <div><div class="status-label">我的农场状态:</div><div class="status-value">生机勃勃</div></div>
+        <div class="bell">🔔<div class="badge">3</div></div>
+      </div>
+      <div class="weather">
+        <div class="sun-wrap"><div class="sun-core"><div class="sun-face"><div class="se"></div><div class="se"></div><div class="sm"></div></div></div></div>
+        <div class="wm">快乐</div><div class="wc">(晴朗)</div>
+      </div>
+      <div class="garden">
+        <div class="tree-tag">心灵植被</div>
+        <div class="tree-wrap">
+          <div class="crown">
+            <div class="cl cl1"></div><div class="cl cl2"></div><div class="cl cl3"></div>
+            <div class="cg"></div>
+            <div class="ff ff1"></div><div class="ff ff2"></div><div class="ff ff3"></div>
+          </div>
+          <div class="trunk">
+            <div class="roots"><div class="rt rt1"></div><div class="rt rt2"></div><div class="rt rt3"></div></div>
+          </div>
+        </div>
+        <div class="sleep-fox">
+          <div class="sf-t"><div class="sf-tt"></div></div>
+          <div class="sf-to"></div>
+          <div class="sf-h">
+            <div class="sf-el"></div><div class="sf-er"></div>
+            <div class="sf-ns"></div>
+            <div class="sl sl-l">~</div><div class="sl sl-r">~</div>
+          </div>
+          <div class="sz sz1">z</div><div class="sz sz2">z</div>
+        </div>
+        <div class="sap"><div class="ss"></div><div class="spl spl1"></div><div class="spl spl2"></div></div>
+        <div class="rock"></div><div class="flower"></div>
+      </div>
+      <div class="actions">
+        <div class="act-btn">
+          <div class="act-icon mic-bg">🎤</div>
+          <div class="ac"><span class="ac-t">语音倾诉</span><div class="ac-s">化作甘霖</div></div>
+          <span class="ac-a">›</span>
+        </div>
+        <div class="act-btn">
+          <div class="act-icon hand-bg">🤝</div>
+          <div class="ac"><span class="ac-t">心灵社区</span><div class="ac-s">化作光明</div></div>
+          <span class="ac-a">›</span>
+        </div>
+      </div>
+    </div>
+    <div class="tabbar">
+      <div class="tb active"><span class="tbi">🏠</span><span class="tbl">农场</span></div>
+      <div class="tb"><span class="tbi">💬</span><span class="tbl">社区</span></div>
+      <div class="tb"><span class="tbi">👤</span><span class="tbl">我的</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 社区页 -->
+<div class="phone">
+  <div class="screen">
+    <div class="notch"></div>
+    <div class="comm-content">
+      <div class="search"><div class="si"><span>🔍</span><input placeholder="搜索农场的话题..."></div></div>
+      <div class="moods">
+        <div class="mt active">😊</div>
+        <div class="mt">😄</div>
+        <div class="mt">😢</div>
+        <div class="mt">😰</div>
+      </div>
+      <div class="fc">
+        <div class="fh"><div class="av">匿</div><div class="fa"><span class="fn">匿名倾诉-小明</span><span class="ft">1小时前</span></div><span class="fm">⋯</span></div>
+        <div class="fct">今天感觉压力好大，感觉要崩溃了...</div>
+        <div class="ftgs"><span class="ftg">树洞君</span><span class="ftg">压力</span></div>
+        <div class="fas">
+          <div class="fa2"><span class="fai">🤗</span><span>树抱 <b>23</b></span></div>
+          <div class="fa2"><span class="fai">💬</span><span>评论</span></div>
+          <div class="fa2"><span class="fai">🔄</span><span>传递 <b>5</b></span></div>
+        </div>
+      </div>
+      <div class="fc">
+        <div class="fh"><div class="av">匿</div><div class="fa"><span class="fn">匿名倾诉-小红</span><span class="ft">3小时前</span></div><span class="fm">⋯</span></div>
+        <div class="fct">考试结束了，感觉轻松了好多！谢谢大家的鼓励~</div>
+        <div class="ftgs"><span class="ftg">轻松</span><span class="ftg">感恩</span></div>
+        <div class="fas">
+          <div class="fa2 hugged"><span class="fai">🤗</span><span>树抱 <b>45</b></span></div>
+          <div class="fa2"><span class="fai">💬</span><span>评论</span></div>
+          <div class="fa2"><span class="fai">🔄</span><span>传递 <b>12</b></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="tabbar">
+      <div class="tb"><span class="tbi">🏠</span><span class="tbl">农场</span></div>
+      <div class="tb active"><span class="tbi">💬</span><span class="tbl">社区</span></div>
+      <div class="tb"><span class="tbi">👤</span><span class="tbl">我的</span></div>
+    </div>
+    <div class="fab">+</div>
+  </div>
+</div>
+
+<!-- 个人中心页 -->
+<div class="phone">
+  <div class="screen">
+    <div class="notch"></div>
+    <div class="prof-content">
+      <div class="user-card2">
+        <div class="ua">
+          <div class="fal">
+            <div class="fhl">
+              <div class="fel"></div><div class="fer"></div>
+              <div class="fey feyl"></div><div class="fey feyr"></div>
+              <div class="fns"></div><div class="fsl"></div>
+            </div>
+          </div>
+          <div class="ui2">
+            <span class="un2">小明同学</span>
+            <div class="us2">状态: <span class="usv">生机勃勃</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="fo2">
+        <span class="fot2">心灵农场概心</span>
+        <div class="fss">
+          <div class="fs2"><span class="fsv">12</span><span class="fsl2">守护天数</span></div>
+          <div class="fd"></div>
+          <div class="fs2"><span class="fsv">3</span><span class="fsl2">心灵等级</span></div>
+          <div class="fd"></div>
+          <div class="fs2"><span class="fsv">8</span><span class="fsl2">倾诉次数</span></div>
+        </div>
+      </div>
+      <div class="menu2">
+        <span class="mttl">功能列表</span>
+        <div class="ml2">
+          <div class="mi2">
+            <div class="mic2" style="background:rgba(74,124,89,0.1);">📝</div>
+            <div class="mcn"><span class="mcnm">心灵日记</span><div class="mcnd">文字记录历史</div></div>
+            <span class="ma2">›</span>
+          </div>
+          <div class="mi2">
+            <div class="mic2" style="background:rgba(107,158,100,0.1);">🌱</div>
+            <div class="mcn"><span class="mcnm">农场进化史</span><div class="mcnd">心灵植被的历史状态</div></div>
+            <span class="ma2">›</span>
+          </div>
+          <div class="mi2">
+            <div class="mic2" style="background:rgba(229,57,53,0.08);">❤️</div>
+            <div class="mcn"><span class="mcnm">社区互动统计</span><div class="mcnd">获得的树抱、评论、传递</div></div>
+            <span class="ma2">›</span>
+          </div>
+          <div class="mi2">
+            <div class="mic2" style="background:rgba(100,120,140,0.1);">⚙️</div>
+            <div class="mcn"><span class="mcnm">设置</span><div class="mcnd">隐私、通知、共生营命名</div></div>
+            <span class="ma2">›</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tabbar">
+      <div class="tb"><span class="tbi">🏠</span><span class="tbl">农场</span></div>
+      <div class="tb"><span class="tbi">💬</span><span class="tbl">社区</span></div>
+      <div class="tb active"><span class="tbi">👤</span><span class="tbl">我的</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 教师端守护森林 -->
+<div class="phone">
+  <div class="screen">
+    <div class="notch"></div>
+    <div class="forest-content">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 4px 8px;">
+        <div style="width:40px;height:40px;background:rgba(255,255,255,0.5);border-radius:50%;display:flex;align-items:center;justify-content:center;">&lt;</div>
+        <div style="text-align:center;"><div style="font-size:18px;font-weight:700;color:#2d3a1e;">守护森林</div><div style="font-size:12px;color:#5a6b47;">班级总览</div></div>
+        <div style="width:40px;"></div>
+      </div>
+      <div class="vit">
+        <span class="vl">班级生命意志指数</span>
+        <div class="vi">🌿 😊 💚 ⚡</div>
+        <span class="vv">66.58</span>
+      </div>
+      <div class="alert-s">
+        <div class="al2 ao">
+          <span class="ae">⚠️</span>
+          <div class="ab"><span class="alb">橙色预警:</span><span class="alt">S-12号的动物躲藏</span></div>
+        </div>
+        <div class="al2 ar">
+          <span class="ae">🚨</span>
+          <div class="ab"><span class="alb">红色预警:</span><span class="alt">S-04号的植被枯萎（危机）</span></div>
+        </div>
+      </div>
+      <div class="fgs">
+        <div class="fgt"><text>守护森林</text><span class="fgsub">20名学生</span></div>
+        <div class="fg">
+          <div class="fcell"><div class="ftr"><div class="fcrn"></div><div class="ftrk"></div></div><span class="fcid">S-01</span><div class="fcb"><div class="fcf low" style="width:80%"></div></div></div>
+          <div class="fcell"><div class="ftr"><div class="fcrn"></div><div class="ftrk"></div></div><span class="fcid">S-02</span><div class="fcb"><div class="fcf low" style="width:75%"></div></div></div>
+          <div class="fcell withered"><div class="ftr"><div class="fcrn"></div><div class="ftrk"></div></div><span class="fcid">S-03</span><div class="fcb"><div class="fcf withered" style="width:25%"></div></div></div>
+          <div class="fcell withered"><div class="ftr"><div class="fcrn"></div><div class="ftrk"></div></div><span class="fcid">S-04</span><div class="fcb"><div class="fcf withered" style="width:15%"></div></div></div>
+          <div class="fcell"><div class="ftr"><div class="fcrn"></div><div class="ftrk"></div></div><span class="fcid">S-05</span><div class="fcb"><div class="fcf low" style="width:90%"></div></div></div>
+          <div class="fcell medium"><div class="ftr"><div class="fcrn"></div><div class="ftrk"></div></div><span class="fcid">S-06</span><div class="fcb"><div class="fcf medium" style="width:55%"></div></div></div>
+          <div class="fcell"><div class="ftr"><div class="fcrn"></div><div class="ftrk"></div></div><span class="fcid">S-07</span><div class="fcb"><div class="fcf low" style="width:85%"></div></div></div>
+          <div class="fcell"><div class="ftr"><div class="fcrn"></div><div class="ftrk"></div></div><span class="fcid">S-08</span><div class="fcb"><div class="fcf low" style="width:70%"></div></div></div>
+        </div>
+      </div>
+      <div class="sc2">
+        <span class="sct">班级社区状态</span>
+        <div class="scst">
+          <div class="scst2"><span class="scl">总体</span><span class="scv">66.58</span></div>
+          <div style="font-size:22px;">📈</div>
+          <div class="scst2"><span class="scl">趋势</span><span class="scv">10.11</span></div>
+        </div>
+      </div>
+      <div class="privacy">隐私安全 - 非敏感报告</div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+</body>
+</html>
