@@ -1,0 +1,236 @@
+.patient-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f5f7f2 0%, #eef1e9 100%);
+  padding: 32rpx;
+  padding-bottom: 160rpx;
+  box-sizing: border-box;
+}
+
+.patient-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+
+.patient-avatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #a8d5ba 0%, #6b9e78 100%);
+  color: #fff;
+  font-size: 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+}
+
+.patient-title {
+  flex: 1;
+}
+
+.title-id {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #2d3a1e;
+}
+
+.title-risk {
+  display: inline-block;
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  padding: 6rpx 18rpx;
+  border-radius: 20rpx;
+  background: #e8f5e9;
+  color: #4caf50;
+}
+
+.title-risk.high {
+  background: #ffebee;
+  color: #f44336;
+}
+
+.title-risk.medium {
+  background: #fff3e0;
+  color: #ff9800;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 20rpx rgba(74, 124, 89, 0.08);
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #2d3a1e;
+  margin-bottom: 20rpx;
+}
+
+.weather-text {
+  display: block;
+  font-size: 26rpx;
+  color: #5a6b4e;
+  line-height: 1.7;
+  margin-bottom: 16rpx;
+}
+
+.weather-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.weather-tag {
+  font-size: 22rpx;
+  color: #7a8a6e;
+  background: #f5f7f2;
+  padding: 8rpx 16rpx;
+  border-radius: 16rpx;
+}
+
+.timeline {
+  position: relative;
+  padding-left: 24rpx;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 8rpx;
+  top: 12rpx;
+  bottom: 12rpx;
+  width: 2rpx;
+  background: #e0e6d8;
+}
+
+.timeline-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+}
+
+.tl-dot {
+  position: absolute;
+  left: -20rpx;
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: #4caf50;
+}
+
+.timeline-item.high .tl-dot {
+  background: #f44336;
+}
+
+.timeline-item.medium .tl-dot {
+  background: #ff9800;
+}
+
+.tl-content {
+  flex: 1;
+  margin-left: 20rpx;
+}
+
+.tl-date {
+  display: block;
+  font-size: 22rpx;
+  color: #9aaa8e;
+}
+
+.tl-emotion {
+  display: block;
+  font-size: 26rpx;
+  color: #2d3a1e;
+  margin-top: 2rpx;
+}
+
+.tl-event {
+  display: block;
+  font-size: 22rpx;
+  color: #7a8a6e;
+  margin-top: 2rpx;
+}
+
+.tl-vitality {
+  font-size: 26rpx;
+  color: #4a7c59;
+  font-weight: 600;
+}
+
+.prescription-card {
+  background: #f9fbf7;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  border-left: 6rpx solid #4a7c59;
+}
+
+.pre-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #2d3a1e;
+  margin-bottom: 10rpx;
+}
+
+.pre-content,
+.pre-advice,
+.pre-link,
+.pre-hotline {
+  display: block;
+  font-size: 24rpx;
+  color: #5a6b4e;
+  line-height: 1.6;
+  margin-top: 8rpx;
+}
+
+.pre-link {
+  color: #4a7c59;
+  text-decoration: underline;
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  background: #f5f7f2;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  font-size: 26rpx;
+  color: #2d3a1e;
+  box-sizing: border-box;
+  margin-bottom: 16rpx;
+}
+
+.form-textarea {
+  height: 160rpx;
+}
+
+.submit-btn {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  background: #4a7c59;
+  color: #fff;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  margin-top: 8rpx;
+}
+
+.back-btn {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  background: #ffffff;
+  color: #4a7c59;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(74, 124, 89, 0.1);
+}

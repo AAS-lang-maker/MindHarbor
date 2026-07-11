@@ -1,0 +1,113 @@
+<view class="page-container profile-page">
+  <!-- 用户信息卡片 -->
+  <view class="user-card">
+    <view class="user-avatar-section">
+      <view class="fox-avatar-large">
+        <view class="fa-head">
+          <view class="fa-ear fl"></view>
+          <view class="fa-ear fr"></view>
+          <view class="fa-eye el"></view>
+          <view class="fa-eye er"></view>
+          <view class="fa-nose"></view>
+          <view class="fa-smile"></view>
+        </view>
+      </view>
+      <view class="user-info">
+        <text class="user-name">{{userInfo.name}}</text>
+        <view class="user-status">
+          <text class="status-label">状态: </text>
+          <text class="status-value {{statusClass}}">{{userInfo.status}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 农场概心 -->
+  <view class="farm-overview card">
+    <view class="fo-header">
+      <text class="fo-title">心灵农场概心</text>
+    </view>
+    <view class="fo-stats">
+      <view class="fo-stat">
+        <text class="fo-value data-text">{{farmDays}}</text>
+        <text class="fo-label">守护天数</text>
+      </view>
+      <view class="fo-divider"></view>
+      <view class="fo-stat">
+        <text class="fo-value data-text">{{treeLevel}}</text>
+        <text class="fo-label">心灵等级</text>
+      </view>
+      <view class="fo-divider"></view>
+      <view class="fo-stat">
+        <text class="fo-value data-text">{{chatCount}}</text>
+        <text class="fo-label">倾诉次数</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能列表 -->
+  <view class="menu-section">
+    <text class="menu-title">功能列表</text>
+    <view class="menu-list">
+      <view class="menu-item" bindtap="goToDiary">
+        <view class="menu-icon diary-icon">
+          <view class="book-shape">
+            <view class="book-line"></view>
+            <view class="book-line"></view>
+          </view>
+        </view>
+        <view class="menu-content">
+          <text class="menu-name">心灵日记</text>
+          <text class="menu-desc">文字记录历史</text>
+        </view>
+        <text class="menu-arrow">&gt;</text>
+      </view>
+
+      <view class="menu-item" bindtap="goToHistory">
+        <view class="menu-icon history-icon">
+          <view class="tree-shape">
+            <view class="ts-top"></view>
+            <view class="ts-trunk"></view>
+          </view>
+        </view>
+        <view class="menu-content">
+          <text class="menu-name">农场进化史</text>
+          <text class="menu-desc">心灵植被的历史状态</text>
+        </view>
+        <text class="menu-arrow">&gt;</text>
+      </view>
+
+      <view class="menu-item" bindtap="goToCommunity">
+        <view class="menu-icon community-icon">
+          <view class="heart-shape"></view>
+        </view>
+        <view class="menu-content">
+          <text class="menu-name">社区互动统计</text>
+          <text class="menu-desc">获得的树抱、评论、传递</text>
+        </view>
+        <text class="menu-arrow">&gt;</text>
+      </view>
+
+      <view class="menu-item" bindtap="goToSettings">
+        <view class="menu-icon settings-icon">
+          <view class="gear-shape">
+            <view class="gear-center"></view>
+            <view class="gear-tooth gt1"></view>
+            <view class="gear-tooth gt2"></view>
+            <view class="gear-tooth gt3"></view>
+          </view>
+        </view>
+        <view class="menu-content">
+          <text class="menu-name">设置</text>
+          <text class="menu-desc">隐私、通知、共生营命名</text>
+        </view>
+        <text class="menu-arrow">&gt;</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出/切换账号 -->
+  <view class="logout-section">
+    <text class="logout-text" bindtap="goToForest">进入教师端 - 守护森林</text>
+  </view>
+</view>

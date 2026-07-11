@@ -1,0 +1,124 @@
+.tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 112rpx;
+  padding-top: 16rpx;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(40rpx);
+  -webkit-backdrop-filter: blur(40rpx);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-around;
+  box-shadow: 0 -4rpx 24rpx rgba(0, 0, 0, 0.04);
+  z-index: 1000;
+}
+
+.tab-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  padding: 8rpx 40rpx;
+  color: #9aaa8e;
+  transition: color 0.2s ease;
+}
+
+.tab-item.active {
+  color: #4a7c59;
+}
+
+.tab-icon {
+  position: relative;
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tab-label {
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+/* 心理岛屿：嫩芽 */
+.island .sprout-stem {
+  position: absolute;
+  bottom: 4rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4rpx;
+  height: 22rpx;
+  background: currentColor;
+  border-radius: 2rpx;
+}
+
+.island .sprout-leaf {
+  position: absolute;
+  width: 18rpx;
+  height: 12rpx;
+  background: currentColor;
+  border-radius: 50% 50% 0 50%;
+}
+
+.island .leaf-left {
+  bottom: 14rpx;
+  left: 6rpx;
+  transform: rotate(-30deg);
+}
+
+.island .leaf-right {
+  bottom: 18rpx;
+  right: 6rpx;
+  transform: rotate(150deg);
+  border-radius: 50% 50% 50% 0;
+}
+
+/* 共鸣星海：星球 */
+.galaxy .planet {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 24rpx;
+  height: 24rpx;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+.galaxy .planet-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-30deg);
+  width: 38rpx;
+  height: 14rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 50%;
+}
+
+/* 我的档案：人物 */
+.profile .person-head {
+  position: absolute;
+  top: 4rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18rpx;
+  height: 18rpx;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+.profile .person-body {
+  position: absolute;
+  bottom: 2rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32rpx;
+  height: 16rpx;
+  background: currentColor;
+  border-radius: 16rpx 16rpx 4rpx 4rpx;
+}

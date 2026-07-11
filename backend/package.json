@@ -1,0 +1,23 @@
+{
+  "name": "symbiosis-ai-gateway",
+  "version": "2.1.0",
+  "description": "心灵农场多模态AI心理监测网关 v2.1 - 高并发优化版",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "start:cluster": "node cluster.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "multer": "^1.4.5-lts.1",
+    "jsonwebtoken": "^9.0.2",
+    "express-rate-limit": "^7.1.5",
+    "helmet": "^7.1.0",
+    "compression": "^1.7.4"
+  },
+  "keywords": ["AI", "psychology", "mental-health", "wechat-miniprogram", "modular", "high-concurrency"],
+  "author": "Symbiosis Team",
+  "license": "MIT"
+}

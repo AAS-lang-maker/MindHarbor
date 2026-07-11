@@ -1,0 +1,97 @@
+<view class="page-container forest-page">
+  <!-- 自定义头部 -->
+  <view class="forest-header">
+    <view class="back-btn" bindtap="goBack">
+      <text class="back-arrow">&lt;</text>
+    </view>
+    <view class="header-center">
+      <text class="header-title">守护森林</text>
+      <text class="header-sub data-text">班级总览</text>
+    </view>
+    <view class="header-doctor-btn" bindtap="goToDoctor">
+      <text class="doctor-btn-icon">🩺</text>
+      <text class="doctor-btn-text">医生端</text>
+    </view>
+  </view>
+
+  <!-- 生命意志指数 -->
+  <view class="vitality-card glass">
+    <view class="vitality-label">班级生命意志指数</view>
+    <view class="vitality-icons">
+      <text class="vi-emoji">🌿</text>
+      <text class="vi-emoji">😊</text>
+      <text class="vi-emoji">💚</text>
+      <text class="vi-emoji">⚡</text>
+    </view>
+    <text class="vitality-value data-text">{{avgVitality}}</text>
+  </view>
+
+  <!-- 预警横幅 -->
+  <view class="alert-section">
+    <view class="alert-item alert-orange" wx:for="{{orangeAlerts}}" wx:key="id">
+      <text class="alert-emoji">⚠️</text>
+      <view class="alert-body">
+        <text class="alert-label">橙色预警:</text>
+        <text class="alert-text data-text">{{item.text}}</text>
+      </view>
+    </view>
+    <view class="alert-item alert-red" wx:for="{{redAlerts}}" wx:key="id">
+      <text class="alert-emoji">🚨</text>
+      <view class="alert-body">
+        <text class="alert-label">红色预警:</text>
+        <text class="alert-text data-text">{{item.text}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 森林网格 -->
+  <view class="forest-grid-section">
+    <view class="grid-title">
+      <text>守护森林</text>
+      <text class="grid-subtitle data-text">{{forestSummary}}</text>
+    </view>
+    <view class="forest-grid">
+      <view class="forest-cell {{item.riskLevel}}"
+            wx:for="{{students}}"
+            wx:key="id"
+            bindtap="onStudentTap"
+            data-id="{{item.id}}">
+        <view class="cell-tree">
+          <view class="cell-crown"></view>
+          <view class="cell-trunk"></view>
+        </view>
+        <text class="cell-id data-text">{{item.id}}</text>
+        <view class="cell-bar">
+          <view class="cell-fill {{item.riskLevel}}" style="width: {{item.vitality}}%;"></view>
+        </view>
+        <view class="referral-btn" wx:if="{{item.riskLevel === 'high' || item.riskLevel === 'withered' || item.riskLevel === 'medium'}}" catchtap="onReferralTap" data-id="{{item.id}}">
+          发起转诊
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 统计 -->
+  <view class="summary-card glass">
+    <text class="sc-title">班级社区状态</text>
+    <view class="sc-stats">
+      <view class="sc-stat">
+        <text class="sc-label data-text">总体</text>
+        <text class="sc-value data-text">{{avgVitality}}</text>
+      </view>
+      <view class="sc-trend {{trendUp ? 'up' : 'down'}}">
+        <text class="trend-arrow">{{trendUp ? '📈' : '📉'}}</text>
+      </view>
+      <view class="sc-stat">
+        <text class="sc-label data-text">趋势</text>
+        <text class="sc-value data-text">{{trendValue}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 隐私提示 -->
+  <view class="privacy-tip data-text">隐私安全 - 非敏感报告</view>
+
+  <!-- 全局阴影 -->
+  <view class="forest-shadow-overlay" style="opacity: {{shadowOpacity}};"></view>
+</view>

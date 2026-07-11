@@ -1,0 +1,620 @@
+/* 心港首页 - 高级动态版 */
+
+page {
+  background: #eef1e9;
+}
+
+.farm-page {
+  position: relative;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #eef1e9 0%, #e6ebdf 50%, #dce4d3 100%);
+  padding: 0 32rpx calc(150rpx + env(safe-area-inset-bottom));
+  overflow: hidden;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.top-section {
+  flex-shrink: 0;
+}
+
+/* ==================== 顶部导航 ==================== */
+.farm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 72rpx 0 24rpx;
+}
+
+.header-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #2d3a1e;
+  letter-spacing: 2rpx;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.icon-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 铃铛 */
+.bell-btn {
+  width: 72rpx;
+  height: 72rpx;
+}
+
+.bell-icon {
+  position: relative;
+  width: 40rpx;
+  height: 44rpx;
+}
+
+.bell-body {
+  position: absolute;
+  top: 4rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 34rpx;
+  height: 30rpx;
+  border: 4rpx solid #2d3a1e;
+  border-radius: 18rpx 18rpx 8rpx 8rpx;
+  border-bottom: none;
+  box-sizing: border-box;
+}
+
+.bell-body::after {
+  content: '';
+  position: absolute;
+  bottom: -6rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40rpx;
+  height: 8rpx;
+  border-bottom: 4rpx solid #2d3a1e;
+  border-radius: 0 0 8rpx 8rpx;
+}
+
+.bell-clapper {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10rpx;
+  height: 10rpx;
+  background: #2d3a1e;
+  border-radius: 50%;
+}
+
+.notif-badge {
+  position: absolute;
+  top: 4rpx;
+  right: 4rpx;
+  min-width: 28rpx;
+  height: 28rpx;
+  padding: 0 6rpx;
+  background: #e54d4d;
+  color: white;
+  border-radius: 14rpx;
+  font-size: 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 菜单胶囊 */
+.menu-pill {
+  height: 64rpx;
+  padding: 0 20rpx;
+  background: rgba(255, 255, 255, 0.65);
+  border-radius: 32rpx;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+  backdrop-filter: blur(12rpx);
+}
+
+.menu-dots {
+  display: flex;
+  gap: 6rpx;
+}
+
+.menu-dots .dot {
+  width: 8rpx;
+  height: 8rpx;
+  background: #2d3a1e;
+  border-radius: 50%;
+}
+
+.menu-divider {
+  width: 2rpx;
+  height: 28rpx;
+  background: rgba(45, 58, 30, 0.15);
+}
+
+.menu-close {
+  font-size: 32rpx;
+  color: #2d3a1e;
+  line-height: 1;
+  margin-top: -4rpx;
+}
+
+/* ==================== 天气栏 ==================== */
+.weather-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 0 32rpx;
+}
+
+.weather-tag {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  height: 64rpx;
+  padding: 0 28rpx;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 32rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.weather-dot {
+  width: 14rpx;
+  height: 14rpx;
+  background: #f0c75e;
+  border-radius: 50%;
+}
+
+.weather-text {
+  font-size: 26rpx;
+  color: #4a5a3c;
+}
+
+/* 太阳 */
+.sun-wrapper {
+  width: 80rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sun {
+  position: relative;
+  width: 64rpx;
+  height: 64rpx;
+  animation: sunPulse 3s ease-in-out infinite;
+}
+
+.sun-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40rpx;
+  height: 40rpx;
+  background: #f0c75e;
+  border-radius: 50%;
+}
+
+.sun-ray {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4rpx;
+  height: 12rpx;
+  margin-left: -2rpx;
+  margin-top: -24rpx;
+  background: #f0c75e;
+  border-radius: 2rpx;
+  transform-origin: 50% 24rpx;
+}
+
+@keyframes sunPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+/* ==================== 主场景 ==================== */
+.scene-area {
+  position: relative;
+  flex: 1;
+  min-height: 520rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30rpx 0 20rpx;
+}
+
+/* 云朵 */
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 50rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.03);
+}
+
+.cloud::before,
+.cloud::after {
+  content: '';
+  position: absolute;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 50%;
+}
+
+.cloud-left {
+  top: 5rpx;
+  left: 40rpx;
+  width: 120rpx;
+  height: 44rpx;
+  animation: cloudFloat 5s ease-in-out infinite;
+}
+
+.cloud-left::before {
+  width: 60rpx;
+  height: 60rpx;
+  top: -30rpx;
+  left: 18rpx;
+}
+
+.cloud-left::after {
+  width: 50rpx;
+  height: 50rpx;
+  top: -22rpx;
+  left: 58rpx;
+}
+
+.cloud-right {
+  top: 40rpx;
+  right: 50rpx;
+  width: 100rpx;
+  height: 38rpx;
+  animation: cloudFloat 6s ease-in-out infinite 1s;
+}
+
+.cloud-right::before {
+  width: 52rpx;
+  height: 52rpx;
+  top: -26rpx;
+  left: 14rpx;
+}
+
+.cloud-right::after {
+  width: 42rpx;
+  height: 42rpx;
+  top: -20rpx;
+  left: 50rpx;
+}
+
+@keyframes cloudFloat {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(16rpx); }
+}
+
+/* 岛屿 */
+.island {
+  position: relative;
+  width: 620rpx;
+  height: auto;
+  min-height: 280rpx;
+  margin-top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.island-image {
+  width: 100%;
+  height: auto;
+  max-width: 620rpx;
+  filter: drop-shadow(0 20rpx 40rpx rgba(106, 134, 113, 0.3));
+  z-index: 10;
+  position: relative;
+}
+
+.float-island {
+  animation: floatIsland 4s ease-in-out infinite;
+}
+
+@keyframes floatIsland {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12rpx); }
+}
+
+
+/* 狐狸气泡 */
+.fox-speech-bubble {
+  position: absolute;
+  bottom: 680rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.95);
+  padding: 18rpx 28rpx;
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.1);
+  animation: speechPop 0.3s ease-out;
+  z-index: 20;
+  max-width: 480rpx;
+}
+
+.speech-text {
+  font-size: 24rpx;
+  color: #4a5a3c;
+  line-height: 1.5;
+}
+
+.speech-tail {
+  position: absolute;
+  bottom: -16rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 16rpx solid transparent;
+  border-right: 16rpx solid transparent;
+  border-top: 16rpx solid rgba(255, 255, 255, 0.95);
+}
+
+@keyframes speechPop {
+  0% { opacity: 0; transform: translateX(-50%) scale(0.9) translateY(10rpx); }
+  100% { opacity: 1; transform: translateX(-50%) scale(1) translateY(0); }
+}
+
+/* ==================== 功能卡片 ==================== */
+.action-cards {
+  display: flex;
+  gap: 24rpx;
+  padding: 20rpx 0 0;
+  flex-shrink: 0;
+}
+
+.action-card {
+  flex: 1;
+  height: 220rpx;
+  border-radius: 24rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  box-shadow: 0 8rpx 28rpx rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease;
+}
+
+.action-card:active {
+  transform: scale(0.96);
+}
+
+.card-diary {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.card-voice {
+  background: #7a9a7a;
+}
+
+.card-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-diary .card-icon {
+  background: rgba(74, 124, 89, 0.12);
+}
+
+.card-voice .card-icon {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* 书本图标 */
+.book-icon {
+  position: relative;
+  width: 36rpx;
+  height: 42rpx;
+}
+
+.book-cover {
+  position: absolute;
+  inset: 0;
+  border: 3rpx solid #4a7c59;
+  border-radius: 4rpx;
+  border-left-width: 7rpx;
+}
+
+.book-pages {
+  position: absolute;
+  top: 5rpx;
+  right: 5rpx;
+  width: 12rpx;
+  height: 32rpx;
+  border-right: 2rpx solid #4a7c59;
+  border-top: 2rpx solid #4a7c59;
+  border-bottom: 2rpx solid #4a7c59;
+}
+
+/* 麦克风图标 */
+.mic-icon {
+  position: relative;
+  width: 32rpx;
+  height: 46rpx;
+}
+
+.mic-head {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 26rpx;
+  height: 32rpx;
+  border: 3rpx solid #ffffff;
+  border-radius: 14rpx;
+  box-sizing: border-box;
+}
+
+.mic-neck {
+  position: absolute;
+  top: 30rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3rpx;
+  height: 10rpx;
+  background: #ffffff;
+}
+
+.mic-stand {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22rpx;
+  height: 3rpx;
+  background: #ffffff;
+  border-radius: 2rpx;
+}
+
+.card-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rpx;
+}
+
+.card-title {
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.card-diary .card-title {
+  color: #2d3a1e;
+}
+
+.card-voice .card-title {
+  color: #ffffff;
+}
+
+.card-sub {
+  font-size: 24rpx;
+}
+
+.card-diary .card-sub {
+  color: #7a8a6e;
+}
+
+.card-voice .card-sub {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ==================== 装饰性动画 ==================== */
+.tree-foliage {
+  animation: treeSway 5s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+@keyframes treeSway {
+  0%, 100% { transform: translateX(-50%) rotate(0deg); }
+  50% { transform: translateX(-50%) rotate(1.5deg); }
+}
+
+.sun-wrapper {
+  animation: sunFloat 4s ease-in-out infinite;
+}
+
+@keyframes sunFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8rpx); }
+}
+
+/* 灯塔邀请信弹窗 */
+.referral-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(45, 58, 30, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 40rpx;
+}
+
+.referral-modal {
+  width: 100%;
+  max-width: 620rpx;
+  background: #ffffff;
+  border-radius: 32rpx;
+  padding: 40rpx;
+  box-shadow: 0 20rpx 60rpx rgba(45, 58, 30, 0.25);
+}
+
+.modal-icon {
+  font-size: 64rpx;
+  text-align: center;
+  margin-bottom: 16rpx;
+}
+
+.modal-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #2d3a1e;
+  text-align: center;
+  margin-bottom: 24rpx;
+}
+
+.modal-letter {
+  background: #f9fbf7;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+}
+
+.modal-letter text {
+  font-size: 28rpx;
+  color: #5a6b4e;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+.modal-tip {
+  font-size: 24rpx;
+  color: #9aaa8e;
+  line-height: 1.6;
+  margin-bottom: 32rpx;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 20rpx;
+}
+
+.modal-btn {
+  flex: 1;
+  height: 84rpx;
+  line-height: 84rpx;
+  text-align: center;
+  border-radius: 42rpx;
+  font-size: 28rpx;
+}
+
+.btn-decline {
+  background: #f5f7f2;
+  color: #7a8a6e;
+}
+
+.btn-agree {
+  background: #4a7c59;
+  color: #ffffff;
+}

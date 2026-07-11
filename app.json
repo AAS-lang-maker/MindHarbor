@@ -1,0 +1,45 @@
+{
+  "pages": [
+    "pages/farm/farm",
+    "pages/chat/chat",
+    "pages/voice/voice",
+    "pages/community/community",
+    "pages/profile/profile",
+    "pages/forest/forest",
+    "pages/diary/diary",
+    "pages/history/history",
+    "pages/doctor/doctor",
+    "pages/doctor/patient"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#f0f4e8",
+    "navigationBarTitleText": "心灵农场",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f0f4e8"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#9aaa8e",
+    "selectedColor": "#4a7c59",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/farm/farm",
+        "text": "心理岛屿"
+      },
+      {
+        "pagePath": "pages/community/community",
+        "text": "共鸣星海"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的档案"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

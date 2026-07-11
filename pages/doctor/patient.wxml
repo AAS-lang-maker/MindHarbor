@@ -1,0 +1,64 @@
+<view class="patient-page">
+  <!-- 头部 -->
+  <view class="patient-header">
+    <view class="patient-avatar">{{student.id}}</view>
+    <view class="patient-title">
+      <text class="title-id">岛屿 {{student.id}}</text>
+      <text class="title-risk {{student.riskLevel}}">{{riskText}}</text>
+    </view>
+  </view>
+
+  <!-- 气象报告 -->
+  <view class="card">
+    <view class="card-title">长期心理气象报告（脱敏）</view>
+    <view class="weather-report">
+      <text class="weather-text">{{weatherReport.summary}}</text>
+      <view class="weather-tags">
+        <text class="weather-tag">树状态：{{weatherReport.treeState}}</text>
+        <text class="weather-tag">{{weatherReport.foxStatus}}</text>
+        <text class="weather-tag">平均活力 {{weatherReport.avgVitality}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 情绪轨迹 -->
+  <view class="card">
+    <view class="card-title">情绪轨迹回溯图</view>
+    <view class="timeline">
+      <view class="timeline-item {{item.riskLevel}}" wx:for="{{timeline}}" wx:key="date">
+        <view class="tl-dot"></view>
+        <view class="tl-content">
+          <text class="tl-date">{{item.date}}</text>
+          <text class="tl-emotion">{{item.emotionCN}}</text>
+          <text class="tl-event">{{item.event}}</text>
+        </view>
+        <text class="tl-vitality">{{item.vitality}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 已有处方 -->
+  <view class="card" wx:if="{{prescriptions.length > 0}}">
+    <view class="card-title">已开具的生态修复处方</view>
+    <view class="prescription-card" wx:for="{{prescriptions}}" wx:key="id">
+      <text class="pre-title">{{item.title}}</text>
+      <text class="pre-content">{{item.content}}</text>
+      <text class="pre-advice" wx:if="{{item.medicalAdvice}}">医疗建议：{{item.medicalAdvice}}</text>
+      <text class="pre-link" wx:if="{{item.hospitalLink}}" bindtap="copyLink" data-link="{{item.hospitalLink}}">挂号通道：{{item.hospitalLink}}</text>
+      <text class="pre-hotline" wx:if="{{item.hotline}}">干预热线：{{item.hotline}}</text>
+    </view>
+  </view>
+
+  <!-- 开处方 -->
+  <view class="card">
+    <view class="card-title">开具生态修复处方</view>
+    <input class="form-input" placeholder="处方标题，如：专家为你引入了一阵暖流" value="{{preTitle}}" bindinput="onTitleInput" />
+    <textarea class="form-textarea" placeholder="生态修复描述，如：专家为你引入了一阵暖流，播下了一颗特殊的种子..." value="{{preContent}}" bindinput="onContentInput" />
+    <textarea class="form-textarea" placeholder="专业医疗建议" value="{{preAdvice}}" bindinput="onAdviceInput" />
+    <input class="form-input" placeholder="挂号链接（可选）" value="{{preLink}}" bindinput="onLinkInput" />
+    <input class="form-input" placeholder="干预热线（可选）" value="{{preHotline}}" bindinput="onHotlineInput" />
+    <view class="submit-btn" bindtap="submitPrescription">提交处方</view>
+  </view>
+
+  <view class="back-btn" bindtap="goBack">返回工作台</view>
+</view>

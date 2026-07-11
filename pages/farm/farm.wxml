@@ -1,0 +1,114 @@
+<view class="farm-page">
+  <view class="top-section">
+    <!-- 顶部导航 -->
+    <view class="farm-header">
+    <text class="header-title">心港</text>
+    <view class="header-actions">
+      <view class="icon-btn bell-btn" bindtap="showNotifications">
+        <view class="bell-icon">
+          <view class="bell-body"></view>
+          <view class="bell-clapper"></view>
+        </view>
+        <view class="notif-badge" wx:if="{{unreadCount > 0}}">{{unreadCount}}</view>
+      </view>
+      <view class="icon-btn menu-pill" bindtap="toggleMenu">
+        <view class="menu-dots">
+          <view class="dot"></view>
+          <view class="dot"></view>
+          <view class="dot"></view>
+        </view>
+        <view class="menu-divider"></view>
+        <text class="menu-close">×</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 天气栏 -->
+  <view class="weather-bar">
+    <view class="weather-tag">
+      <view class="weather-dot"></view>
+      <text class="weather-text">今日天气：{{weatherCondition}}</text>
+    </view>
+    <view class="sun-wrapper">
+      <view class="sun">
+        <view class="sun-ray" style="transform: rotate(0deg);"></view>
+        <view class="sun-ray" style="transform: rotate(45deg);"></view>
+        <view class="sun-ray" style="transform: rotate(90deg);"></view>
+        <view class="sun-ray" style="transform: rotate(135deg);"></view>
+        <view class="sun-ray" style="transform: rotate(180deg);"></view>
+        <view class="sun-ray" style="transform: rotate(225deg);"></view>
+        <view class="sun-ray" style="transform: rotate(270deg);"></view>
+        <view class="sun-ray" style="transform: rotate(315deg);"></view>
+        <view class="sun-core"></view>
+      </view>
+    </view>
+  </view>
+  </view>
+
+  <!-- 主场景 -->
+  <view class="scene-area">
+    <view class="cloud cloud-left"></view>
+    <view class="cloud cloud-right"></view>
+
+    <view class="island float-island" bindtap="onFoxClick">
+      <image
+        src="/assets/eco-island.svg"
+        mode="widthFix"
+        class="island-image"
+        alt="心灵生态"
+      />
+    </view>
+
+    <view wx:if="{{showFoxMessage}}" class="fox-speech-bubble">
+      <text class="speech-text">{{foxMessage}}</text>
+      <view class="speech-tail"></view>
+    </view>
+  </view>
+
+  <!-- 功能卡片 -->
+  <view class="action-cards">
+    <view class="action-card card-diary" bindtap="goToDiary">
+      <view class="card-icon">
+        <view class="book-icon">
+          <view class="book-cover"></view>
+          <view class="book-pages"></view>
+        </view>
+      </view>
+      <view class="card-info">
+        <text class="card-title">文字日记</text>
+        <text class="card-sub">化作星光</text>
+      </view>
+    </view>
+    <view class="action-card card-voice" bindtap="goToVoice">
+      <view class="card-icon">
+        <view class="mic-icon">
+          <view class="mic-head"></view>
+          <view class="mic-neck"></view>
+          <view class="mic-stand"></view>
+        </view>
+      </view>
+      <view class="card-info">
+        <text class="card-title">声纹识别</text>
+        <text class="card-sub">化作甘霖</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 灯塔邀请信弹窗 -->
+  <view class="referral-mask" wx:if="{{showReferralModal}}" bindtap="closeReferralModal">
+    <view class="referral-modal" catchtap="preventClose">
+      <view class="modal-icon">🌟</view>
+      <view class="modal-title">你收到一封灯塔邀请信</view>
+      <view class="modal-letter">
+        <text>{{pendingReferral.consentLetter}}</text>
+      </view>
+      <view class="modal-tip">
+        点击同意后，远方灯塔的生态专家将看到你的心理气象报告，帮助你更好地照顾心灵岛屿。
+      </view>
+      <view class="modal-actions">
+        <view class="modal-btn btn-decline" bindtap="handleReferralConsent" data-action="decline">暂时拒绝</view>
+        <view class="modal-btn btn-agree" bindtap="handleReferralConsent" data-action="agree">同意授权</view>
+      </view>
+    </view>
+  </view>
+</view>

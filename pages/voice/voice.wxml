@@ -1,0 +1,82 @@
+<view class="page-container voice-page">
+  <!-- 头部 -->
+  <view class="voice-header">
+    <view class="back-btn" bindtap="goBack">
+      <text class="back-arrow">&lt;</text>
+    </view>
+    <text class="voice-title">语音倾诉</text>
+    <view class="header-placeholder"></view>
+  </view>
+
+  <!-- 麦克风区域 -->
+  <view class="mic-section">
+    <view class="wave-container">
+      <view class="wave-line {{isRecording ? 'wave-active' : ''}}" style="transform: scaleY({{waveScale}});"></view>
+      <view class="wave-particles">
+        <view wx:for="{{waveParticles}}" wx:key="index" class="w-particle" style="left: {{item.left}}%; height: {{item.height}}rpx; opacity: {{item.opacity}};"></view>
+      </view>
+    </view>
+    
+    <view class="mic-wrapper">
+      <view class="mic-ring {{isRecording ? 'ring-active' : ''}}"></view>
+      <view class="mic-ring ring-2 {{isRecording ? 'ring-active' : ''}}"></view>
+      <view class="mic-button {{isRecording ? 'recording' : ''}}" bindtap="toggleRecording">
+        <view class="mic-svg-lg">
+          <view class="mic-body-lg"></view>
+          <view class="mic-stand-lg"></view>
+          <view class="mic-base-lg"></view>
+        </view>
+      </view>
+    </view>
+    
+    <text class="voice-hint">{{recordingHint}}</text>
+  </view>
+
+  <!-- AI情绪识别面板 -->
+  <view class="emotion-card glass">
+    <text class="emotion-label data-text">AI识别情绪</text>
+    <text class="emotion-value {{emotionClass}}">{{emotionValue}}</text>
+    <text class="emotion-detail data-text">{{emotionDetail}}</text>
+    
+    <view class="wave-visual" wx:if="{{showWaveVisual}}">
+      <view class="wv-bars">
+        <view wx:for="{{waveBars}}" wx:key="index" class="wv-bar" style="height: {{item}}%; animation-delay: {{index * 0.05}}s;"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部树与雨 -->
+  <view class="voice-tree-section">
+    <view class="mini-tree-wrapper">
+      <view class="mini-crown {{treeAnimating ? 'tree-sway' : ''}}"></view>
+      <view class="mini-trunk"></view>
+    </view>
+    
+    <!-- 雨效果 -->
+    <view class="rain-layer {{isRaining ? 'active' : ''}}">
+      <view wx:for="{{raindrops}}" wx:key="index" class="raindrop" style="left: {{item.left}}%; animation-delay: {{item.delay}}s;"></view>
+    </view>
+    
+    <!-- 统计条 -->
+    <view class="stats-row">
+      <view class="stat-item">
+        <text class="stat-name data-text">降雨量</text>
+        <view class="stat-bar-wrap">
+          <view class="stat-bar-bg">
+            <view class="stat-bar-fill rain-fill" style="width: {{rainLevel}}%;"></view>
+          </view>
+          <text class="stat-val data-text">{{rainLevel}}%</text>
+        </view>
+      </view>
+      <view class="stat-item">
+        <text class="stat-name data-text">施肥量</text>
+        <view class="stat-bar-wrap">
+          <view class="stat-bar-bg">
+            <view class="stat-bar-fill fert-fill" style="width: {{fertLevel}}%;"></view>
+          </view>
+          <text class="stat-val data-text">{{fertLevel}}%</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

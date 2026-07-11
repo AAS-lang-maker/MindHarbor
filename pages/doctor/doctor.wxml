@@ -1,0 +1,235 @@
+<view class="doctor-page">
+  <!-- 天空与灯塔 -->
+  <view class="sky-layer">
+    <view class="sky-stars">
+      <view class="star" wx:for="{{16}}" wx:key="index" style="left: {{(index * 53) % 100}}%; top: {{(index * 31) % 140}}rpx; animation-delay: {{index * 0.15}}s;"></view>
+    </view>
+    <view class="moon"></view>
+    <view class="cloud cloud-left"></view>
+    <view class="cloud cloud-right"></view>
+    <view class="cloud cloud-far"></view>
+
+    <view class="lighthouse">
+      <view class="lighthouse-beam"></view>
+      <view class="lighthouse-top"></view>
+      <view class="lighthouse-room">
+        <view class="light-window"></view>
+      </view>
+      <view class="lighthouse-body">
+        <view class="stripe stripe-1"></view>
+        <view class="stripe stripe-2"></view>
+      </view>
+      <view class="lighthouse-base"></view>
+    </view>
+
+    <view class="scene-title">
+      <text class="title-main">灯塔医生端</text>
+      <text class="title-sub">远方灯塔，守护每一座心灵岛屿</text>
+    </view>
+  </view>
+
+  <!-- 海洋与内容层 -->
+  <view class="sea-layer">
+    <view class="wave wave-back"></view>
+    <view class="wave wave-mid"></view>
+    <view class="wave wave-front"></view>
+
+    <!-- AI 气象报告入口 -->
+    <view class="report-entry" bindtap="openReportSidebar">
+      <view class="report-entry-icon">🌤</view>
+      <view class="report-entry-text">
+        <text class="report-entry-title">AI 心理气象报告</text>
+        <text class="report-entry-sub">查看所有学生脱敏风险报告</text>
+      </view>
+      <view class="report-entry-arrow">›</view>
+    </view>
+
+    <!-- 数据概览 -->
+    <view class="stats-row">
+      <view class="stat-card">
+        <text class="stat-value">{{summary.totalPatients}}</text>
+        <text class="stat-label">授权患者</text>
+      </view>
+      <view class="stat-card high">
+        <text class="stat-value">{{summary.highRiskCount}}</text>
+        <text class="stat-label">高危岛屿</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-value">{{summary.pendingConsents}}</text>
+        <text class="stat-label">待授权</text>
+      </view>
+    </view>
+
+    <!-- 心灵森林预警 -->
+    <view class="forest-island">
+      <view class="island-sand"></view>
+      <view class="island-grass"></view>
+      <view class="section-header">
+        <text class="section-title">心灵森林预警</text>
+        <text class="section-sub">点击树木查看学生详情</text>
+      </view>
+
+      <view class="forest-ground">
+        <view class="island-row" wx:if="{{patients.length > 0}}">
+          <view class="mini-island {{item.treeState}}"
+                wx:for="{{patients}}"
+                wx:key="referralId"
+                bindtap="onPatientTap"
+                data-id="{{item.studentId}}"
+                data-referral="{{item.referralId}}">
+            <view class="mini-tree">
+              <view class="mini-crown"></view>
+              <view class="mini-trunk"></view>
+            </view>
+            <view class="mini-status {{item.riskLevel}}">{{item.riskText}}</view>
+            <text class="mini-id">{{item.studentId}}</text>
+          </view>
+        </view>
+
+        <view wx:if="{{patients.length === 0}}" class="empty-island">
+          <view class="empty-palm-tree">
+            <view class="palm-leaf leaf-1"></view>
+            <view class="palm-leaf leaf-2"></view>
+            <view class="palm-leaf leaf-3"></view>
+            <view class="palm-trunk"></view>
+          </view>
+          <text class="empty-title">暂无授权患者</text>
+          <text class="empty-tip">请在教师端发起转诊</text>
+          <text class="empty-tip">学生授权后灯塔将照亮岛屿</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 高危情绪预警工作台 -->
+    <view class="patient-section" wx:if="{{patients.length > 0}}">
+      <view class="section-header light">
+        <text class="section-title">高危情绪预警工作台</text>
+      </view>
+      <view class="patient-list">
+        <view class="patient-card {{item.riskLevel}}"
+              wx:for="{{patients}}"
+              wx:key="referralId"
+              bindtap="onPatientTap"
+              data-id="{{item.studentId}}"
+              data-referral="{{item.referralId}}">
+          <view class="patient-main">
+            <view class="patient-tree {{item.treeState}}">
+              <view class="pt-crown"></view>
+              <view class="pt-trunk"></view>
+            </view>
+            <view class="patient-info">
+              <text class="patient-id">岛屿 {{item.studentId}}</text>
+              <text class="patient-tree-state">树木{{item.treeLabel}}</text>
+              <text class="patient-status">{{item.statusText}}</text>
+            </view>
+            <view class="risk-tag {{item.riskLevel}}">{{item.riskText}}</view>
+          </view>
+          <view class="patient-metrics">
+            <text class="metric">生命意志 {{item.vitality}}</text>
+            <text class="metric" wx:if="{{item.hasPrescription}}">已开处方</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 待授权列表 -->
+    <view class="pending-section" wx:if="{{pendingReferrals.length > 0}}">
+      <view class="section-header light">
+        <text class="section-title">等待灯塔邀请信回应</text>
+      </view>
+      <view class="pending-list">
+        <view class="pending-card" wx:for="{{pendingReferrals}}" wx:key="id">
+          <text class="pending-id">岛屿 {{item.studentId}}</text>
+          <text class="pending-status">等待学生点击「灯塔邀请信」授权</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 装饰小船 -->
+    <view class="decoration-boat">
+      <view class="boat-body"></view>
+      <view class="boat-sail"></view>
+    </view>
+
+    <view class="bottom-gap"></view>
+  </view>
+
+  <!-- AI 心理气象报告侧边栏 -->
+  <view class="sidebar-mask {{showReportSidebar ? 'show' : ''}}" bindtap="closeReportSidebar" wx:if="{{showReportSidebar}}">
+    <view class="report-sidebar" bindtap="stopPropagation">
+      <view class="sidebar-header">
+        <text class="sidebar-title">AI 心理气象报告</text>
+        <view class="sidebar-close" bindtap="closeReportSidebar">×</view>
+      </view>
+      <text class="sidebar-sub">脱敏数据，按风险等级排序</text>
+
+      <scroll-view class="report-list" scroll-y="true" wx:if="{{weatherReports.length > 0}}">
+        <view class="report-item {{item.riskLevel}}"
+              wx:for="{{weatherReports}}"
+              wx:key="studentId"
+              bindtap="onReportTap"
+              data-index="{{index}}">
+          <view class="report-item-main">
+            <text class="report-item-id">{{item.anonymousId}}</text>
+            <text class="report-item-tag {{item.riskLevel}}">{{item.riskText}}</text>
+          </view>
+          <text class="report-item-summary">{{item.summary}}</text>
+          <view class="report-item-meta">
+            <text>雷暴 {{item.stormDays}} 天</text>
+            <text>地震预警 {{item.quakeDays}} 次</text>
+            <text>活力 {{item.avgVitality}}</text>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view class="report-empty" wx:if="{{weatherReports.length === 0}}">
+        <text class="report-empty-icon">🌤</text>
+        <text class="report-empty-title">暂无心理气象报告</text>
+        <text class="report-empty-tip">系统尚未生成学生风险数据</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 报告详情弹窗 -->
+  <view class="detail-mask {{showReportDetail ? 'show' : ''}}" wx:if="{{showReportDetail}}" bindtap="closeReportDetail">
+    <view class="detail-modal" bindtap="stopPropagation">
+      <view class="detail-header">
+        <text class="detail-title">{{selectedReport.anonymousId}} 心理气象报告</text>
+        <view class="detail-close" bindtap="closeReportDetail">×</view>
+      </view>
+      <scroll-view class="detail-body" scroll-y="true">
+        <view class="detail-tags">
+          <text class="detail-tag {{selectedReport.riskLevel}}">{{selectedReport.riskText}}</text>
+          <text class="detail-tag">树木{{selectedReport.treeState}}</text>
+          <text class="detail-tag">{{selectedReport.foxStatus}}</text>
+        </view>
+        <view class="detail-metrics">
+          <view class="detail-metric">
+            <text class="dm-value">{{selectedReport.stormDays}}</text>
+            <text class="dm-label">雷暴天数</text>
+          </view>
+          <view class="detail-metric">
+            <text class="dm-value">{{selectedReport.quakeDays}}</text>
+            <text class="dm-label">地震预警</text>
+          </view>
+          <view class="detail-metric">
+            <text class="dm-value">{{selectedReport.avgVitality}}</text>
+            <text class="dm-label">平均活力</text>
+          </view>
+          <view class="detail-metric">
+            <text class="dm-value">{{selectedReport.periodDays}}</text>
+            <text class="dm-label">统计天数</text>
+          </view>
+        </view>
+        <view class="detail-section">
+          <text class="detail-section-title">气象摘要</text>
+          <text class="detail-section-text">{{selectedReport.summary}}</text>
+        </view>
+        <view class="detail-section">
+          <text class="detail-section-title">AI 心理分析</text>
+          <text class="detail-section-text">{{selectedReport.aiAnalysis}}</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

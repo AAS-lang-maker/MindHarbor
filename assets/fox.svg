@@ -1,0 +1,77 @@
+<svg viewBox="0 0 160 180" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="foxBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffab70"/>
+      <stop offset="100%" stop-color="#f28c4d"/>
+    </linearGradient>
+    <linearGradient id="foxTailGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffcc80"/>
+      <stop offset="60%" stop-color="#ffab70"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 蓬松大尾巴 -->
+  <path d="M28,118
+           C5,118 -8,95 -4,72
+           C-1,55 18,45 34,52
+           C48,60 52,82 44,100
+           C40,108 33,115 28,118 Z"
+        fill="url(#foxTailGrad)"/>
+  <path d="M6,75
+           C-2,82 -2,95 6,102
+           C10,94 12,84 6,75 Z"
+        fill="#fff8f0"/>
+
+  <!-- 身体 -->
+  <path d="M35,80
+           C28,80 22,90 22,105
+           C22,128 36,145 56,145
+           C76,145 90,128 90,105
+           C90,90 84,80 77,80
+           C64,78 48,78 35,80 Z"
+        fill="url(#foxBodyGrad)"/>
+
+  <!-- 白色胸腹 -->
+  <path d="M32,95
+           C42,86 70,86 80,95
+           C88,105 84,122 76,134
+           C68,144 44,144 36,134
+           C28,122 24,105 32,95 Z"
+        fill="#fff8f0"/>
+
+  <!-- 前爪 -->
+  <ellipse cx="42" cy="142" rx="10" ry="8" fill="#5d4037"/>
+  <ellipse cx="70" cy="142" rx="10" ry="8" fill="#5d4037"/>
+
+  <!-- 头部 -->
+  <ellipse cx="56" cy="52" rx="32" ry="30" fill="url(#foxBodyGrad)"/>
+
+  <!-- 耳朵 -->
+  <path d="M34,30 L26,5 L46,22 Z" fill="url(#foxBodyGrad)"/>
+  <path d="M78,30 L86,5 L66,22 Z" fill="url(#foxBodyGrad)"/>
+  <path d="M32,24 L28,10 L40,20 Z" fill="#5d4037"/>
+  <path d="M80,24 L84,10 L72,20 Z" fill="#5d4037"/>
+
+  <!-- 白色嘴套 -->
+  <path d="M34,58
+           C42,48 70,48 78,58
+           C86,70 78,86 64,90
+           C58,92 52,90 46,86
+           C32,80 28,68 34,58 Z"
+        fill="#fff8f0"/>
+
+  <!-- 腮红 -->
+  <ellipse cx="38" cy="72" rx="6" ry="4" fill="rgba(255,130,130,0.35)"/>
+  <ellipse cx="74" cy="72" rx="6" ry="4" fill="rgba(255,130,130,0.35)"/>
+
+  <!-- 闭着的开心眼睛 -->
+  <path d="M40,62 Q46,68 52,62" stroke="#3e2723" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+  <path d="M60,62 Q66,68 72,62" stroke="#3e2723" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+
+  <!-- 鼻子 -->
+  <ellipse cx="56" cy="76" rx="4" ry="3.5" fill="#3e2723"/>
+
+  <!-- 嘴巴 -->
+  <path d="M51,84 Q56,88 61,84" stroke="#3e2723" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+</svg>

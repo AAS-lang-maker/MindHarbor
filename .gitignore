@@ -1,0 +1,10 @@
+# 编辑器配置
+.idea/
+.vs/
+
+# 微信开发者工具私人配置
+project.private.config.json
+
+# 依赖包
+node_modules/
+miniprogram_npm/

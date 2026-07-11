@@ -1,0 +1,62 @@
+<view class="page-container diary-page">
+  <!-- 头部 -->
+  <view class="diary-header">
+    <view class="back-btn" bindtap="goBack">
+      <text class="back-arrow">&lt;</text>
+    </view>
+    <text class="diary-title">心灵日记</text>
+    <view class="header-placeholder"></view>
+  </view>
+
+  <!-- 日记输入 -->
+  <view class="diary-input-section">
+    <view class="diary-card glass">
+      <textarea 
+        class="diary-textarea" 
+        placeholder="写下今天的心情..."
+        placeholder-class="placeholder-text"
+        bindinput="onInput"
+        maxlength="500"
+        value="{{diaryContent}}"
+      />
+      <view class="textarea-footer">
+        <text class="char-count data-text">{{charCount}}/500</text>
+        <view class="mood-selector">
+          <text class="mood-label">心情:</text>
+          <view class="mood-options">
+            <text class="mood-opt {{selectedMood === 0 ? 'selected' : ''}}" bindtap="selectMood" data-index="0">😊</text>
+            <text class="mood-opt {{selectedMood === 1 ? 'selected' : ''}}" bindtap="selectMood" data-index="1">😐</text>
+            <text class="mood-opt {{selectedMood === 2 ? 'selected' : ''}}" bindtap="selectMood" data-index="2">😔</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- AI情绪预览 -->
+    <view class="ai-preview glass" wx:if="{{aiEmotion}}">
+      <text class="preview-label data-text">AI识别情绪</text>
+      <text class="preview-value {{previewClass}}">{{aiEmotion}}</text>
+      <text class="preview-desc data-text">{{aiAdvice}}</text>
+    </view>
+
+    <!-- 保存按钮 -->
+    <button class="save-btn btn-primary" bindtap="saveDiary">
+      <text>保存日记</text>
+    </button>
+  </view>
+
+  <!-- 历史日记 -->
+  <view class="diary-history" wx:if="{{history.length > 0}}">
+    <text class="history-title">历史记录</text>
+    <view class="history-item" wx:for="{{history}}" wx:key="timestamp">
+      <view class="history-header">
+        <text class="history-date data-text">{{item.date}}</text>
+        <text class="history-mood">{{item.moodEmoji}}</text>
+      </view>
+      <text class="history-content">{{item.preview}}</text>
+      <view class="history-tags">
+        <text class="h-tag" wx:for="{{item.tags}}" wx:key="index" wx:for-item="tag">{{tag}}</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,30 @@
+<view class="tab-bar">
+  <view
+    wx:for="{{list}}"
+    wx:key="index"
+    class="tab-item {{selected === index ? 'active' : ''}}"
+    data-index="{{index}}"
+    data-path="{{item.pagePath}}"
+    bindtap="switchTab"
+  >
+    <view class="tab-icon {{item.icon}}">
+      <!-- 心理岛屿：嫩芽 -->
+      <block wx:if="{{item.icon === 'island'}}">
+        <view class="sprout-stem"></view>
+        <view class="sprout-leaf leaf-left"></view>
+        <view class="sprout-leaf leaf-right"></view>
+      </block>
+      <!-- 共鸣星海：星球 -->
+      <block wx:if="{{item.icon === 'galaxy'}}">
+        <view class="planet"></view>
+        <view class="planet-ring"></view>
+      </block>
+      <!-- 我的档案：人物 -->
+      <block wx:if="{{item.icon === 'profile'}}">
+        <view class="person-head"></view>
+        <view class="person-body"></view>
+      </block>
+    </view>
+    <text class="tab-label">{{item.text}}</text>
+  </view>
+</view>

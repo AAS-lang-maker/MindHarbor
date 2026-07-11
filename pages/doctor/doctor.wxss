@@ -1,0 +1,973 @@
+.doctor-page {
+  min-height: 100vh;
+  background: #1a2332;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ========== 天空层 ========== */
+.sky-layer {
+  position: relative;
+  height: 500rpx;
+  background: linear-gradient(180deg, #1a2332 0%, #2d3a4e 60%, #3d5266 100%);
+  overflow: hidden;
+}
+
+.sky-stars {
+  position: absolute;
+  inset: 0;
+}
+
+.star {
+  position: absolute;
+  width: 4rpx;
+  height: 4rpx;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: starTwinkle 2s ease-in-out infinite;
+}
+
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.moon {
+  position: absolute;
+  top: 60rpx;
+  right: 60rpx;
+  width: 90rpx;
+  height: 90rpx;
+  background: radial-gradient(circle at 30% 30%, #fff9e6 0%, #f0e6c8 50%, #d4c9a8 100%);
+  border-radius: 50%;
+  box-shadow: 0 0 50rpx rgba(255, 249, 230, 0.35);
+}
+
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 50rpx;
+}
+
+.cloud-left {
+  width: 140rpx;
+  height: 44rpx;
+  top: 110rpx;
+  left: 40rpx;
+  animation: cloudFloat 6s ease-in-out infinite;
+}
+
+.cloud-right {
+  width: 180rpx;
+  height: 54rpx;
+  top: 160rpx;
+  right: 140rpx;
+  animation: cloudFloat 8s ease-in-out infinite reverse;
+}
+
+.cloud-far {
+  width: 100rpx;
+  height: 34rpx;
+  top: 80rpx;
+  right: 40rpx;
+  opacity: 0.5;
+  animation: cloudFloat 10s ease-in-out infinite;
+}
+
+@keyframes cloudFloat {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(20rpx); }
+}
+
+/* 灯塔 */
+.lighthouse {
+  position: absolute;
+  bottom: 20rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140rpx;
+  z-index: 5;
+}
+
+.lighthouse-top {
+  width: 0;
+  height: 0;
+  border-left: 34rpx solid transparent;
+  border-right: 34rpx solid transparent;
+  border-bottom: 46rpx solid #c94a4a;
+  margin: 0 auto;
+}
+
+.lighthouse-room {
+  width: 68rpx;
+  height: 56rpx;
+  background: rgba(255, 248, 220, 0.95);
+  margin: 0 auto;
+  border-radius: 8rpx 8rpx 0 0;
+  position: relative;
+  box-shadow: 0 0 40rpx rgba(255, 248, 220, 0.7);
+}
+
+.light-window {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44rpx;
+  height: 34rpx;
+  background: #ffd700;
+  border-radius: 50%;
+  box-shadow: 0 0 50rpx #ffd700, 0 0 100rpx rgba(255, 215, 0, 0.6);
+}
+
+.lighthouse-beam {
+  position: absolute;
+  top: 40rpx;
+  left: 50%;
+  width: 420rpx;
+  height: 90rpx;
+  background: linear-gradient(90deg, rgba(255, 215, 0, 0.5) 0%, transparent 100%);
+  transform-origin: left center;
+  transform: translateY(-50%) rotate(-15deg);
+  border-radius: 0 50% 50% 0;
+  animation: beamRotate 4s ease-in-out infinite;
+  z-index: 4;
+}
+
+@keyframes beamRotate {
+  0%, 100% { transform: translateY(-50%) rotate(-35deg); opacity: 0.6; }
+  50% { transform: translateY(-50%) rotate(35deg); opacity: 1; }
+}
+
+.lighthouse-body {
+  width: 76rpx;
+  height: 150rpx;
+  background: #ffffff;
+  margin: 0 auto;
+  position: relative;
+  border-radius: 4rpx;
+  overflow: hidden;
+}
+
+.stripe {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 44rpx;
+  background: #c94a4a;
+}
+
+.stripe-1 { top: 34rpx; }
+.stripe-2 { top: 96rpx; }
+
+.lighthouse-base {
+  width: 110rpx;
+  height: 34rpx;
+  background: #5a6b7a;
+  margin: 0 auto;
+  border-radius: 8rpx 8rpx 0 0;
+}
+
+.scene-title {
+  position: absolute;
+  bottom: 180rpx;
+  left: 0;
+  right: 0;
+  text-align: center;
+  z-index: 6;
+}
+
+.title-main {
+  display: block;
+  font-size: 42rpx;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.4);
+}
+
+.title-sub {
+  display: block;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 8rpx;
+}
+
+/* ========== 海洋层 ========== */
+.sea-layer {
+  position: relative;
+  background: linear-gradient(180deg, #3d5266 0%, #4a6b7a 10%, #5a8a9e 40%, #6a9eb0 70%, #7ab0c0 100%);
+  padding: 80rpx 0 40rpx;
+  margin-top: -60rpx;
+  min-height: calc(100vh - 440rpx);
+  z-index: 8;
+}
+
+.wave {
+  position: absolute;
+  left: -50%;
+  width: 200%;
+  height: 50rpx;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+}
+
+.wave-back { top: 0; animation: waveMove 7s linear infinite; }
+.wave-mid { top: 30rpx; animation: waveMove 5s linear infinite reverse; opacity: 0.7; }
+.wave-front { top: 60rpx; animation: waveMove 6s linear infinite; opacity: 0.5; }
+
+@keyframes waveMove {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(50%); }
+}
+
+/* ========== AI 气象报告入口 ========== */
+.report-entry {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  margin: 0 32rpx 32rpx;
+  padding: 28rpx 32rpx;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 253, 245, 0.95) 100%);
+  border-radius: 28rpx;
+  box-shadow: 0 8rpx 28rpx rgba(26, 35, 50, 0.12);
+  position: relative;
+  z-index: 10;
+}
+
+.report-entry-icon {
+  width: 72rpx;
+  height: 72rpx;
+  background: linear-gradient(135deg, #ffd54f 0%, #ffca28 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+}
+
+.report-entry-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.report-entry-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #2d3a1e;
+}
+
+.report-entry-sub {
+  font-size: 22rpx;
+  color: #7a8a6e;
+}
+
+.report-entry-arrow {
+  font-size: 40rpx;
+  color: #9aaa8e;
+  line-height: 1;
+}
+
+/* ========== 数据概览 ========== */
+.stats-row {
+  display: flex;
+  gap: 20rpx;
+  margin: 0 32rpx 40rpx;
+  position: relative;
+  z-index: 10;
+}
+
+.stat-card {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 24rpx;
+  padding: 28rpx 0;
+  text-align: center;
+  box-shadow: 0 8rpx 24rpx rgba(26, 35, 50, 0.15);
+}
+
+.stat-card.high {
+  background: linear-gradient(135deg, #fff5f5 0%, #ffebee 100%);
+}
+
+.stat-value {
+  display: block;
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #2d3a4e;
+}
+
+.stat-card.high .stat-value {
+  color: #c94a4a;
+}
+
+.stat-label {
+  display: block;
+  font-size: 22rpx;
+  color: #6a7b8e;
+  margin-top: 8rpx;
+}
+
+/* ========== 心灵森林岛屿 ========== */
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+  position: relative;
+  z-index: 3;
+}
+
+.section-header.light .section-title,
+.section-header.light .section-sub {
+  color: #ffffff;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #2d3a1e;
+}
+
+.section-sub {
+  font-size: 22rpx;
+  color: #7a8a6e;
+}
+
+.forest-island {
+  position: relative;
+  margin: 0 32rpx 40rpx;
+  padding: 40rpx 32rpx 60rpx;
+  border-radius: 40rpx 40rpx 50% 50% / 40rpx 40rpx 30rpx 30rpx;
+  overflow: hidden;
+  z-index: 10;
+  min-height: 360rpx;
+}
+
+.island-sand {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  top: 40rpx;
+  background: linear-gradient(180deg, #f5e6c8 0%, #e8d4a8 100%);
+  border-radius: 40rpx 40rpx 50% 50% / 40rpx 40rpx 30rpx 30rpx;
+  z-index: 1;
+}
+
+.island-grass {
+  position: absolute;
+  top: 40rpx;
+  left: 20rpx;
+  right: 20rpx;
+  height: 80rpx;
+  background: linear-gradient(180deg, #c8e6c9 0%, #a5d6a7 100%);
+  border-radius: 50% 50% 0 0;
+  z-index: 2;
+}
+
+.forest-ground {
+  position: relative;
+  z-index: 3;
+  min-height: 220rpx;
+}
+
+.island-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24rpx;
+  justify-content: flex-start;
+}
+
+.mini-island {
+  width: 120rpx;
+  height: 120rpx;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);
+}
+
+.mini-island.healthy { border: 4rpx solid #4caf50; }
+.mini-island.yellow { border: 4rpx solid #ff9800; }
+.mini-island.withered { border: 4rpx solid #f44336; }
+
+.mini-tree {
+  position: relative;
+  width: 50rpx;
+  height: 60rpx;
+}
+
+.mini-crown {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 46rpx;
+  height: 40rpx;
+  border-radius: 50%;
+}
+
+.mini-island.healthy .mini-crown { background: linear-gradient(135deg, #81c784 0%, #4caf50 100%); }
+.mini-island.yellow .mini-crown { background: linear-gradient(135deg, #ffcc80 0%, #ff9800 100%); }
+.mini-island.withered .mini-crown { background: linear-gradient(135deg, #a1887f 0%, #6d4c41 100%); }
+
+.mini-trunk {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10rpx;
+  height: 28rpx;
+  background: #6d4c41;
+  border-radius: 4rpx;
+}
+
+.mini-status {
+  position: absolute;
+  top: -8rpx;
+  right: -8rpx;
+  font-size: 18rpx;
+  color: #fff;
+  padding: 4rpx 10rpx;
+  border-radius: 12rpx;
+  background: #4caf50;
+}
+
+.mini-status.high { background: #f44336; }
+.mini-status.medium { background: #ff9800; }
+.mini-status.low { background: #4caf50; }
+
+.mini-id {
+  font-size: 20rpx;
+  color: #5a6b4e;
+  margin-top: 4rpx;
+}
+
+/* 空岛状态 */
+.empty-island {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 20rpx;
+}
+
+.empty-palm-tree {
+  position: relative;
+  width: 80rpx;
+  height: 100rpx;
+  margin-bottom: 20rpx;
+}
+
+.palm-trunk {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12rpx;
+  height: 70rpx;
+  background: linear-gradient(90deg, #8d6e63 0%, #6d4c41 100%);
+  border-radius: 6rpx;
+}
+
+.palm-leaf {
+  position: absolute;
+  top: 0;
+  width: 50rpx;
+  height: 16rpx;
+  background: linear-gradient(90deg, #66bb6a 0%, #43a047 100%);
+  border-radius: 50%;
+}
+
+.palm-leaf.leaf-1 { left: 50%; transform: translateX(-50%) rotate(-20deg); transform-origin: left center; }
+.palm-leaf.leaf-2 { left: 50%; transform: translateX(-50%) rotate(20deg); transform-origin: right center; }
+.palm-leaf.leaf-3 { left: 50%; top: 10rpx; transform: translateX(-50%) rotate(0deg); }
+
+.empty-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #5a4a3a;
+  margin-bottom: 12rpx;
+}
+
+.empty-tip {
+  display: block;
+  font-size: 22rpx;
+  color: #8a7a6a;
+  line-height: 1.6;
+}
+
+/* ========== 患者列表 ========== */
+.patient-section,
+.pending-section {
+  margin: 0 32rpx 32rpx;
+  position: relative;
+  z-index: 10;
+}
+
+.patient-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.patient-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 24rpx;
+  padding: 28rpx;
+  box-shadow: 0 4rpx 20rpx rgba(26, 35, 50, 0.12);
+  border-left: 8rpx solid #4caf50;
+}
+
+.patient-card.high { border-left-color: #f44336; }
+.patient-card.medium { border-left-color: #ff9800; }
+
+.patient-main {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.patient-tree {
+  position: relative;
+  width: 72rpx;
+  height: 84rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.pt-crown {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64rpx;
+  height: 54rpx;
+  border-radius: 50%;
+}
+
+.patient-tree.healthy .pt-crown { background: linear-gradient(135deg, #a8d5ba 0%, #6b9e78 100%); }
+.patient-tree.yellow .pt-crown { background: linear-gradient(135deg, #ffcc80 0%, #f0a85a 100%); }
+.patient-tree.withered .pt-crown { background: linear-gradient(135deg, #bcaaa4 0%, #8d6e63 100%); }
+
+.pt-trunk {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12rpx;
+  height: 36rpx;
+  background: #6d4c41;
+  border-radius: 4rpx;
+}
+
+.patient-info {
+  flex: 1;
+}
+
+.patient-id {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #2d3a1e;
+}
+
+.patient-tree-state {
+  display: block;
+  font-size: 22rpx;
+  color: #7a8a6e;
+  margin-top: 4rpx;
+}
+
+.patient-status {
+  display: block;
+  font-size: 22rpx;
+  color: #9aaa8e;
+  margin-top: 2rpx;
+}
+
+.risk-tag {
+  padding: 8rpx 20rpx;
+  border-radius: 24rpx;
+  font-size: 22rpx;
+  background: #e8f5e9;
+  color: #4caf50;
+}
+
+.risk-tag.high {
+  background: #ffebee;
+  color: #f44336;
+}
+
+.risk-tag.medium {
+  background: #fff3e0;
+  color: #ff9800;
+}
+
+.patient-metrics {
+  display: flex;
+  gap: 16rpx;
+}
+
+.metric {
+  font-size: 22rpx;
+  color: #7a8a6e;
+  background: #f5f7f2;
+  padding: 8rpx 16rpx;
+  border-radius: 16rpx;
+}
+
+/* ========== 待授权 ========== */
+.pending-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.pending-card {
+  background: rgba(255, 253, 245, 0.95);
+  border-radius: 20rpx;
+  padding: 24rpx;
+  border-left: 6rpx solid #f0a85a;
+}
+
+.pending-id {
+  display: block;
+  font-size: 28rpx;
+  color: #2d3a1e;
+  font-weight: 600;
+}
+
+.pending-status {
+  display: block;
+  font-size: 22rpx;
+  color: #7a6a5a;
+  margin-top: 8rpx;
+}
+
+/* ========== 装饰小船 ========== */
+.decoration-boat {
+  position: absolute;
+  right: 60rpx;
+  bottom: 120rpx;
+  width: 80rpx;
+  height: 70rpx;
+  z-index: 9;
+  animation: boatRock 3s ease-in-out infinite;
+}
+
+.boat-body {
+  position: absolute;
+  bottom: 0;
+  width: 80rpx;
+  height: 24rpx;
+  background: linear-gradient(180deg, #8d6e63 0%, #6d4c41 100%);
+  border-radius: 0 0 40rpx 40rpx;
+}
+
+.boat-sail {
+  position: absolute;
+  bottom: 20rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 20rpx solid transparent;
+  border-right: 20rpx solid transparent;
+  border-bottom: 46rpx solid rgba(255, 255, 255, 0.9);
+}
+
+@keyframes boatRock {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10rpx) rotate(3deg); }
+}
+
+.bottom-gap {
+  height: 80rpx;
+}
+
+/* ========== AI 气象报告侧边栏 ========== */
+.sidebar-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 35, 50, 0.6);
+  z-index: 1000;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.sidebar-mask.show {
+  opacity: 1;
+}
+
+.report-sidebar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 620rpx;
+  height: 100vh;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  padding: 40rpx 32rpx calc(40rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+  box-shadow: -10rpx 0 40rpx rgba(0, 0, 0, 0.2);
+}
+
+.sidebar-mask.show .report-sidebar {
+  transform: translateX(0);
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8rpx;
+}
+
+.sidebar-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #2d3a1e;
+}
+
+.sidebar-close {
+  width: 56rpx;
+  height: 56rpx;
+  line-height: 52rpx;
+  text-align: center;
+  font-size: 40rpx;
+  color: #7a8a6e;
+  background: #f5f7f2;
+  border-radius: 50%;
+}
+
+.sidebar-sub {
+  font-size: 24rpx;
+  color: #9aaa8e;
+  margin-bottom: 24rpx;
+}
+
+.report-list {
+  flex: 1;
+  overflow: hidden;
+}
+
+.report-item {
+  background: #f9fbf7;
+  border-radius: 24rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  border-left: 8rpx solid #4caf50;
+}
+
+.report-item.high { border-left-color: #f44336; background: #fff5f5; }
+.report-item.medium { border-left-color: #ff9800; background: #fffbf0; }
+.report-item.low { border-left-color: #4caf50; background: #f5faf5; }
+
+.report-item-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.report-item-id {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #2d3a1e;
+}
+
+.report-item-tag {
+  font-size: 22rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+  background: #e8f5e9;
+  color: #4caf50;
+}
+
+.report-item-tag.high { background: #ffebee; color: #f44336; }
+.report-item-tag.medium { background: #fff3e0; color: #ff9800; }
+
+.report-item-summary {
+  display: block;
+  font-size: 24rpx;
+  color: #5a6b4e;
+  line-height: 1.5;
+  margin-bottom: 12rpx;
+}
+
+.report-item-meta {
+  display: flex;
+  gap: 16rpx;
+  flex-wrap: wrap;
+}
+
+.report-item-meta text {
+  font-size: 22rpx;
+  color: #7a8a6e;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 4rpx 12rpx;
+  border-radius: 12rpx;
+}
+
+.report-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.report-empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 16rpx;
+}
+
+.report-empty-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #5a6b4e;
+  margin-bottom: 8rpx;
+}
+
+.report-empty-tip {
+  font-size: 24rpx;
+  color: #9aaa8e;
+}
+
+/* ========== 报告详情弹窗 ========== */
+.detail-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 35, 50, 0.6);
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.detail-mask.show {
+  opacity: 1;
+}
+
+.detail-modal {
+  width: 100%;
+  max-width: 620rpx;
+  max-height: 80vh;
+  background: #ffffff;
+  border-radius: 32rpx;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 20rpx 60rpx rgba(26, 35, 50, 0.25);
+}
+
+.detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx 32rpx 20rpx;
+  border-bottom: 1rpx solid #f0f2ec;
+}
+
+.detail-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #2d3a1e;
+}
+
+.detail-close {
+  width: 56rpx;
+  height: 56rpx;
+  line-height: 52rpx;
+  text-align: center;
+  font-size: 40rpx;
+  color: #7a8a6e;
+  background: #f5f7f2;
+  border-radius: 50%;
+}
+
+.detail-body {
+  padding: 24rpx 32rpx 40rpx;
+  max-height: 60vh;
+}
+
+.detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-bottom: 24rpx;
+}
+
+.detail-tag {
+  font-size: 22rpx;
+  padding: 8rpx 18rpx;
+  border-radius: 24rpx;
+  background: #f5f7f2;
+  color: #5a6b4e;
+}
+
+.detail-tag.high { background: #ffebee; color: #f44336; }
+.detail-tag.medium { background: #fff3e0; color: #ff9800; }
+.detail-tag.low { background: #e8f5e9; color: #4caf50; }
+
+.detail-metrics {
+  display: flex;
+  justify-content: space-between;
+  gap: 16rpx;
+  margin-bottom: 28rpx;
+}
+
+.detail-metric {
+  flex: 1;
+  background: #f9fbf7;
+  border-radius: 20rpx;
+  padding: 20rpx 0;
+  text-align: center;
+}
+
+.dm-value {
+  display: block;
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #2d3a1e;
+}
+
+.dm-label {
+  display: block;
+  font-size: 22rpx;
+  color: #7a8a6e;
+  margin-top: 6rpx;
+}
+
+.detail-section {
+  margin-bottom: 28rpx;
+}
+
+.detail-section-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #2d3a1e;
+  margin-bottom: 12rpx;
+}
+
+.detail-section-text {
+  display: block;
+  font-size: 26rpx;
+  color: #5a6b4e;
+  line-height: 1.7;
+}

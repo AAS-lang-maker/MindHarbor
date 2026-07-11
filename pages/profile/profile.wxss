@@ -1,0 +1,351 @@
+@import "../../app.wxss";
+
+.profile-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+  padding-bottom: 40rpx;
+}
+
+/* 用户卡片 */
+.user-card {
+  padding: 40rpx 32rpx;
+}
+
+.user-avatar-section {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.fox-avatar-large {
+  width: 120rpx;
+  height: 120rpx;
+  flex-shrink: 0;
+}
+
+.fa-head {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #e8834f 0%, #d4713d 100%);
+  border-radius: 50%;
+}
+
+.fa-ear {
+  position: absolute;
+  top: -8rpx;
+  width: 36rpx;
+  height: 40rpx;
+  background: linear-gradient(135deg, #e8834f 0%, #c46335 100%);
+  border-radius: 50% 50% 0 0;
+}
+
+.fa-ear.fl { left: 8rpx; transform: rotate(-15deg); }
+.fa-ear.fr { right: 8rpx; transform: rotate(15deg); }
+
+.fa-eye {
+  position: absolute;
+  top: 44rpx;
+  width: 16rpx;
+  height: 16rpx;
+  background: #1a1a1a;
+  border-radius: 50%;
+}
+
+.fa-eye.el { left: 28rpx; }
+.fa-eye.er { right: 28rpx; }
+
+.fa-nose {
+  position: absolute;
+  bottom: 36rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12rpx;
+  height: 10rpx;
+  background: #222;
+  border-radius: 50%;
+}
+
+.fa-smile {
+  position: absolute;
+  bottom: 18rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32rpx;
+  height: 16rpx;
+  border-bottom: 3rpx solid #222;
+  border-radius: 0 0 50% 50%;
+}
+
+.user-info {
+  flex: 1;
+}
+
+.user-name {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--color-text);
+  display: block;
+}
+
+.user-status {
+  margin-top: 8rpx;
+}
+
+.status-label {
+  font-size: 26rpx;
+  color: var(--color-text-light);
+}
+
+.status-value {
+  font-size: 26rpx;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.status-value.withered {
+  color: var(--color-alert-red);
+}
+
+/* 农场概心 */
+.farm-overview {
+  margin: 0 28rpx 24rpx;
+}
+
+.fo-header {
+  margin-bottom: 20rpx;
+}
+
+.fo-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.fo-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.fo-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rpx;
+}
+
+.fo-value {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.fo-label {
+  font-size: 22rpx;
+  color: var(--color-text-light);
+}
+
+.fo-divider {
+  width: 2rpx;
+  height: 48rpx;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+/* 功能列表 */
+.menu-section {
+  padding: 0 28rpx;
+}
+
+.menu-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 16rpx;
+  padding-left: 8rpx;
+  display: block;
+}
+
+.menu-list {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(24rpx);
+  border-radius: 24rpx;
+  box-shadow: var(--shadow-sm);
+  border: 1rpx solid rgba(255, 255, 255, 0.5);
+  overflow: hidden;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding: 28rpx 24rpx;
+  border-bottom: 1rpx solid rgba(0, 0, 0, 0.04);
+  transition: background 0.2s ease;
+}
+
+.menu-item:active {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-icon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.diary-icon { background: rgba(74, 124, 89, 0.1); }
+.history-icon { background: rgba(107, 158, 100, 0.1); }
+.community-icon { background: rgba(229, 57, 53, 0.08); }
+.settings-icon { background: rgba(100, 120, 140, 0.1); }
+
+/* 图标形状 - 日记 */
+.book-shape {
+  width: 32rpx;
+  height: 36rpx;
+  background: var(--color-primary);
+  border-radius: 2rpx;
+  position: relative;
+}
+
+.book-line {
+  position: absolute;
+  left: 50%;
+  width: 24rpx;
+  height: 2rpx;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.book-line:first-of-type { top: 10rpx; }
+.book-line:last-of-type { top: 20rpx; }
+
+/* 树图标 */
+.tree-shape {
+  position: relative;
+  width: 32rpx;
+  height: 36rpx;
+}
+
+.ts-top {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28rpx;
+  height: 22rpx;
+  background: #6b9e78;
+  border-radius: 50% 50% 40% 40%;
+}
+
+.ts-trunk {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6rpx;
+  height: 14rpx;
+  background: #8b6239;
+  border-radius: 2rpx;
+}
+
+/* 心形 */
+.heart-shape {
+  width: 28rpx;
+  height: 26rpx;
+  background: var(--color-alert-red);
+  transform: rotate(-45deg);
+  position: relative;
+  margin-top: 4rpx;
+}
+
+.heart-shape::before,
+.heart-shape::after {
+  content: '';
+  position: absolute;
+  width: 28rpx;
+  height: 26rpx;
+  background: var(--color-alert-red);
+  border-radius: 50%;
+}
+
+.heart-shape::before { top: -14rpx; left: 0; }
+.heart-shape::after { left: 14rpx; top: 0; }
+
+/* 齿轮 */
+.gear-shape {
+  position: relative;
+  width: 28rpx;
+  height: 28rpx;
+}
+
+.gear-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 12rpx;
+  height: 12rpx;
+  background: #7a8a8e;
+  border-radius: 50%;
+}
+
+.gear-tooth {
+  position: absolute;
+  width: 6rpx;
+  height: 8rpx;
+  background: #7a8a8e;
+  border-radius: 2rpx;
+  top: 50%;
+  left: 50%;
+  transform-origin: 50% 0;
+  margin-top: 6rpx;
+  margin-left: -3rpx;
+}
+
+.gt1 { transform: rotate(0deg) translateY(-14rpx); }
+.gt2 { transform: rotate(120deg) translateY(-14rpx); }
+.gt3 { transform: rotate(240deg) translateY(-14rpx); }
+
+.menu-content {
+  flex: 1;
+}
+
+.menu-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--color-text);
+  display: block;
+}
+
+.menu-desc {
+  font-size: 22rpx;
+  color: var(--color-text-light);
+  margin-top: 4rpx;
+}
+
+.menu-arrow {
+  font-size: 28rpx;
+  color: var(--color-text-lighter);
+  font-weight: 300;
+}
+
+/* 退出区域 */
+.logout-section {
+  margin-top: 40rpx;
+  text-align: center;
+}
+
+.logout-text {
+  font-size: 24rpx;
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 4rpx;
+}

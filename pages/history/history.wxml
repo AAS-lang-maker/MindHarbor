@@ -1,0 +1,36 @@
+<view class="page-container history-page">
+  <view class="history-header">
+    <view class="back-btn" bindtap="goBack">
+      <text class="back-arrow">&lt;</text>
+    </view>
+    <text class="history-title">农场进化史</text>
+    <view class="header-placeholder"></view>
+  </view>
+
+  <view class="timeline-container">
+    <view class="timeline-line"></view>
+    <view class="timeline-item {{item.type}}" wx:for="{{timeline}}" wx:key="timestamp">
+      <view class="timeline-dot {{item.type}}"></view>
+      <view class="timeline-card">
+        <view class="timeline-header">
+          <text class="timeline-date data-text">{{item.date}}</text>
+          <text class="timeline-badge {{item.type}}">{{item.badge}}</text>
+        </view>
+        <text class="timeline-content">{{item.content}}</text>
+        <view class="timeline-meta" wx:if="{{item.meta}}">
+          <text class="meta-text data-text">{{item.meta}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{timeline.length === 0}}">
+    <view class="empty-tree">
+      <view class="et-crown"></view>
+      <view class="et-trunk"></view>
+    </view>
+    <text class="empty-text">还没有记录哦
+快去写下第一篇日记吧</text>
+  </view>
+</view>
